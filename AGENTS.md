@@ -12,8 +12,13 @@ separate repo: [factorio-stack-manager](https://github.com/BrennanWoodbury/facto
   **FSM Settings → DNS / Cloudflare**.
 - **True for the released version.** Check each step against FSM's latest release, not its
   development branches. If something wasn't checked, say so when you hand the work over.
-- **One copy of each fact.** `src/content/docs/reference/` is pulled from FSM on every build. Change
-  those pages in the FSM repo. Link to them from a guide instead of repeating them.
+- **This site is the main home for FSM's user docs.** Guides, settings, upgrade notes, troubleshooting
+  and the API are written and organized here. FSM's repo links to them instead of keeping its own copy.
+  Only docs for people working on the code stay there.
+- **One copy of each fact.** Link to the page that has it instead of repeating it.
+- **Some reference pages haven't moved here yet.** The build still copies `src/content/docs/reference/`
+  from FSM's repo, so change those there for now. When one moves, write it here as a normal page, take
+  it out of `scripts/pull-docs.mjs`, and replace the text in FSM's repo with a link.
 
 ## Look
 
