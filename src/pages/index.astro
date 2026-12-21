@@ -72,7 +72,7 @@ docker compose up -d`;
     title: 'Factorio Stack Manager',
     description: 'A free, self-hosted web app that runs many Factorio servers on one machine and keeps them and their mods up to date.',
     template: 'splash',
-    head: [{ tag: 'title', content: 'Factorio Stack Manager: run all your Factorio servers from one place' }],
+    head: [{ tag: 'title', content: 'Factorio Stack Manager: everything for your Factorio servers, from your browser' }],
   }}
 >
   <div class="home not-content">
@@ -80,12 +80,11 @@ docker compose up -d`;
       <div class="words">
         <div>
           <p class="tag"><strong>Free</strong> Open source, on your own machine</p>
-          <h1 id="_top">Run all your Factorio servers from one place</h1>
+          <h1 id="_top">Everything for your Factorio servers, available from your browser</h1>
         </div>
         <div class="pitch">
           <p class="lead">
-            One server or many. Start them, keep them and their mods up to date, and use their consoles, all
-            from your browser.
+            One server or many. Start them, keep them and their mods up to date, and use their consoles.
           </p>
           <div class="buttons">
             <LinkButton href="/get-started/docker-compose/" icon="right-arrow">Install with Docker</LinkButton>
@@ -93,7 +92,6 @@ docker compose up -d`;
           </div>
         </div>
       </div>
-      <h2>Everything in your browser</h2>
       <div class="picks" role="tablist" aria-label="Features">
         {features.map((f, i) => (
           <button type="button" role="tab" id={`tab-${f.id}`} aria-controls={`show-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -244,7 +242,6 @@ docker compose up -d`;
 
   /* First screen: the headline, then FSM itself, over a blueprint grid that fades out. */
   .top { padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(3rem, 6vw, 5rem); }
-  .top h2 { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
   .top::before {
     content: '';
     position: absolute;
@@ -270,7 +267,7 @@ docker compose up -d`;
   .after { max-width: 60rem; margin-top: 1.75rem; }
   .intro { max-width: 52rem; margin-top: 1rem; }
 
-  .picks { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; margin-block: 1rem; }
+  .picks { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; margin-block: clamp(1.75rem, 3.5vw, 2.75rem) 1rem; }
   .picks button { padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--sl-color-gray-2); font: inherit; text-align: start; cursor: pointer; }
   .picks strong { display: block; color: var(--sl-color-white); font-family: 'Barlow Semi Condensed', var(--__sl-font); font-size: 1.3rem; font-weight: 600; }
   .picks span { display: none; font-size: var(--sl-text-sm); line-height: 1.5; }
