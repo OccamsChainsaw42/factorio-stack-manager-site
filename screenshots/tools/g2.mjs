@@ -1,0 +1,11 @@
+import {stage} from './stage.mjs';const x=await stage();const {p,go,full,crop,panel,btn,part,dlg,pack}=x;
+await part('templates',async()=>{await go('/modpacks');await full('templates-custom');await p.getByText(/^Built-in \(/).click();await p.waitForTimeout(500);await full('templates-builtin');await crop('templates-builtin',p.getByRole('heading',{name:'Server Templates'}),p.locator('.server-card').last(),18)});
+await part('tcustom',async()=>{await go('/modpacks');await p.getByText(/^Custom \(/).click();await p.waitForTimeout(500);await crop('templates-custom',p.getByRole('heading',{name:'Server Templates'}),p.locator('.server-card').last(),18)});
+await part('live',async()=>{await go(`/modpacks/${pack}`);await full('template-general');await crop('mod-updates-flag',p.locator('.mod-updates-flag').first())});
+await part('mods',async()=>{await go(`/modpacks/${pack}?tab=mods`);await p.waitForTimeout(2500);await full('template-mods')});
+await part('search',async()=>{await go('/modpacks/new?tab=mods');await p.getByText('Mods',{exact:true}).first().click().catch(()=>{});await p.waitForTimeout(600);const q=p.getByPlaceholder(/Search the mod portal/);await q.fill('logistic');await p.waitForTimeout(4500);await full('mod-search')});
+await part('builtin',async()=>{await go('/modpacks/new');await p.getByText('Mods',{exact:true}).first().click();await p.waitForTimeout(500);await p.getByText(/^Built-in Mods/).first().click();await p.waitForTimeout(800);await full('built-in-mods')});
+await part('version',async()=>{await go('/modpacks/new');await full('new-template')});
+await part('presets',async()=>{await go(`/modpacks/${pack}?tab=templates`);await full('template-presets')});
+await part('thistory',async()=>{await go(`/modpacks/${pack}?tab=history`);await full('template-history')});
+await x.done();
