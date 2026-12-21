@@ -17,6 +17,43 @@ separate repo: [factorio-stack-manager](https://github.com/BrennanWoodbury/facto
   Only docs for people working on the code stay there.
 - **One copy of each fact.** Link to the page that has it instead of repeating it.
 
+## Structure
+
+Each kind of page answers one question. Put new text where its question is, and link from the others.
+
+| Tab | Question | What goes there |
+| --- | --- | --- |
+| Home | What is FSM? | A short overview for someone new. |
+| Features | What can it do? | One page per category, one section per feature. |
+| Get started | How do I set it up? | Installing, the first server, letting players connect. |
+| Guides | How do I do this job? | Steps, in order, for one job. |
+| Reference | What exactly is this setting, tag or route? | Tables and details to look up. |
+
+The Features categories, and what belongs in each:
+
+| Page | Sections |
+| --- | --- |
+| Server Dashboard | many servers, grouping by template, status and players, start, stop and restart |
+| Creating servers | Quick start, Bring a save, Custom, testing first, unfinished drafts |
+| Maps and world generation | map previews, modded planets, sliders, World Gen Presets, map exchange strings |
+| Server Templates | built-in and your own, drafts, testing, publishing, history, import and export |
+| Mods | Mod Portal, custom mods, a template from a save, Bookmarked Mods, built-in mods, mod updates |
+| Updates and restarts | Factorio versions, the mod check, auto-restart switches, the countdown, Factorio images |
+| Saves and timelines | autosaves, pinning, Save now, restore and undo, branches, import and export |
+| Console, logs and history | commands, container logs, who did what on a server |
+| Server settings | global, template and server levels, whitelist and admins, password, JSON |
+| Networking | Cloudflare DNS, public IP, LAN discovery, port ranges |
+| Managing FSM | API keys, notifications, FSM's logs, Factorio.com account, language and dates, schedules, images, database copies |
+
+- **A Features page** opens with a sentence or two on what the category is. Each section says what the
+  feature does, then lists its smaller and advanced details and its limits, with a screenshot where it
+  helps. It links to the guide for the steps instead of repeating them.
+- **No marketing words on Features pages.** Name a feature as the app does and say what it does.
+- **Everything FSM can do is on a Features page.** A new feature gets a section in the category it fits.
+  Add a category only when none fits, and add it to this table.
+- **When FSM changes,** go through each tab in the first table and update every page the change touches,
+  screenshots included. Publish it when the FSM release with the change is out.
+
 ## Look
 
 - **Colors come from `src/styles/site.css`,** which follows FSM's steel and copper palette. No hex
