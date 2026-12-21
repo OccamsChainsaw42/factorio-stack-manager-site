@@ -21,10 +21,10 @@ import corrundum from '../assets/home/corrundum.png';
 import maraxsis from '../assets/home/maraxsis.png';
 
 const worlds = [
-  ['Survival and blueprints', 'Design in a blueprint world while your survival world carries on.'],
-  ['Friends and solo', "One world for playing together, another for when your schedules don't line up."],
-  ['Vanilla and modded', 'Try a big mod pack without ending your vanilla playthrough.'],
-  ['Kids and speedruns', 'A relaxed world to play with your kids, and another for your speedrun attempts.'],
+  ['A blueprint world', 'Design and test your builds while your survival world carries on.'],
+  ['A solo world', "Keep playing on your own when your friends' schedules don't line up."],
+  ['A modded playthrough', 'Try a big mod pack without ending your vanilla playthrough.'],
+  ['A world for the kids', 'Play something relaxed together, separate from your speedrun attempts.'],
 ];
 
 const features = [
@@ -98,11 +98,14 @@ docker compose up -d`;
     </section>
 
     <section class="band">
-      <h2>Start something new. Keep the world you have.</h2>
+      <h2>Run one Factorio server, or several</h2>
+      <p class="intro">
+        Many Factorio server managers are made for a single server. FSM runs one or more on the same machine, each with its
+        own world, saves, settings, mods and Factorio version. Here's what you could do with a second one:
+      </p>
       <ul class="worlds">
         {worlds.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
       </ul>
-      <p class="after">Each server has its own world, saves and settings, and can use different mods or another Factorio version.</p>
     </section>
 
     <section>
@@ -211,6 +214,11 @@ docker compose up -d`;
   .content-panel:has(.home) { padding-top: 0; padding-bottom: 0; }
   .main-pane:has(.home) { overflow-x: clip; }
   :root:has(.home) { --sl-content-width: 80rem; }
+  /* The menu is for phones. A wide screen has the tabs. */
+  @media (min-width: 50rem) {
+    :root:has(.home) { --sl-content-inline-start: 0rem; }
+    :root:has(.home) .sidebar { display: none; }
+  }
 </style>
 
 <style>
@@ -269,7 +277,7 @@ docker compose up -d`;
   .worlds p, .steps p { margin-top: 0.5rem; }
   .worlds p, .steps p, .ways { line-height: 1.55; }
   .after { max-width: 60rem; margin-top: 1.75rem; }
-  .intro { max-width: 46rem; margin-top: 1rem; }
+  .intro { max-width: 52rem; margin-top: 1rem; }
 
   .features { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
   .picks { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
