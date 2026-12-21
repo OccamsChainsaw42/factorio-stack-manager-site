@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Factorio Stack Manager',
-      description: 'Run many Factorio servers on one home machine, each with its own name.',
+      description: 'Run many Factorio servers on one machine, and keep them and their mods up to date.',
       logo: { src: './src/logo.svg', alt: '' },
       favicon: '/favicon.svg',
       social: [
@@ -29,7 +29,7 @@ export default defineConfig({
           label: 'Get started',
           items: ['get-started/docker-compose', 'get-started/unraid', 'get-started/first-server', 'get-started/connect'],
         },
-        { label: 'Guides', items: ['guides/existing-world', 'guides/mods', 'guides/saves', 'guides/updates'] },
+        { label: 'Guides', items: ['guides/mods', 'guides/updates', 'guides/console', 'guides/saves', 'guides/existing-world'] },
         {
           label: 'Reference',
           items: [
