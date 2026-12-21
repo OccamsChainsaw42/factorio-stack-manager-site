@@ -54,6 +54,21 @@ The Features categories, and what belongs in each:
 - **When FSM changes,** go through each tab in the first table and update every page the change touches,
   screenshots included. Publish it when the FSM release with the change is out.
 
+## Addresses
+
+- **Never break a published link.** Once a page or heading is live, its address must keep working for good.
+  Installed copies of FSM link to them and can't be changed, and so do bookmarks, posts and search results.
+- **Moving, renaming, merging or removing a page:** map its old address to the closest new place, under
+  `redirects` in `astro.config.mjs`: `redirects: { '/features/old-name/': '/features/new-name/' }`. If the
+  page had headings of its own, put each old one on the new page too, as below.
+- **Renaming or moving a heading:** keep the old address by putting `<span id="old-heading"></span>` on its
+  own line above the new heading. If the section went to another page, leave the old id on the old page,
+  beside a link to where it went.
+- **Never take a redirect or an old id away.** If the place it points to moves, point it at the new place.
+- **Before pushing a change to a page or heading,** open its old address in the built site and check that it
+  lands in the right place. The build checks links inside the site, not links from FSM or elsewhere. FSM's
+  are listed in its `frontend/src/website.ts`.
+
 ## Look
 
 - **Colors come from `src/styles/site.css`,** which follows FSM's steel and copper palette. No hex
