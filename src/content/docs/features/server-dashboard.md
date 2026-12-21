@@ -35,7 +35,8 @@ Each card shows:
 - Up time, and how long the world has been played.
 - The disk space its world, saves and autosaves use.
 - The timeline it's playing, from the [Saves tab](/features/saves/).
-- Who can join: whether it's public, needs a password or has a whitelist.
+- Who can join: whether it's public, needs a password or has a whitelist. An open door icon means it isn't
+  whitelisted: anyone with the address, and the password if there is one, can join.
 
 ## Start, stop and restart
 
