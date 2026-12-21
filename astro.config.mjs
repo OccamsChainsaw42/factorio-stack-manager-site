@@ -16,6 +16,7 @@ export default defineConfig({
       customCss: ['@fontsource/barlow-semi-condensed/600.css', './src/styles/site.css'],
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
+        PageTitle: './src/components/PageTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
         Footer: './src/components/Footer.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
@@ -34,6 +35,7 @@ export default defineConfig({
           label: 'Reference',
           items: [
             'reference/troubleshooting',
+            'reference/image-tags',
             'reference/upgrading',
             'reference/environment-variables',
             'reference/multiple-fsms',

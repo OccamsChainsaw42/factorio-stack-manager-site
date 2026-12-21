@@ -1,6 +1,6 @@
 // Pulls the reference pages from the FSM repo, so there's only one copy to keep up to date.
 // Any problem (a file or section that's gone) stops the build, which leaves the live site as it was.
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,7 @@ const OUT = fileURLToPath(new URL('../src/content/docs/reference/', import.meta.
 export const PAGES = [
   { slug: 'environment-variables', file: 'README.md', section: 'Environment variables', title: 'Environment variables', description: 'Every setting FSM reads when it starts, and what anonymous usage statistics hold.' },
   { slug: 'troubleshooting', file: 'README.md', section: 'Troubleshooting', title: 'Troubleshooting', description: 'Fixes for common connection problems.' },
+  { slug: 'image-tags', file: 'UPGRADING.md', section: 'How releases reach you', title: 'Image tags', description: 'What latest, edge, dev, scratch and the version numbers mean, and which to use.' },
   { slug: 'upgrading', file: 'UPGRADING.md', title: 'Upgrading and rolling back', description: 'Image tags, upgrading, rolling back, and what counts as a breaking change.' },
   { slug: 'multiple-fsms', file: 'docs/multiple-fsms.md', title: 'Running more than one FSM', description: 'Run a second FSM on the same machine.' },
   { slug: 'api', file: 'docs/API.md', title: 'HTTP API', description: 'API keys, routes and errors.' },
@@ -70,7 +71,8 @@ export function rewriteLink(target, file) {
   if (to === 'README.md') {
     if (README_SECTIONS[hash]) return README_SECTIONS[hash];
   } else {
-    const page = PAGES.find((p) => p.file === to);
+    // The page that holds the whole file, not one that shows a section of it.
+    const page = PAGES.find((p) => p.file === to && !p.section);
     if (page) return `/reference/${page.slug}/${hash ? `#${hash}` : ''}`;
   }
   return `https://github.com/${REPO}/blob/${REF}/${to}${hash ? `#${hash}` : ''}`;
@@ -99,7 +101,13 @@ export function renderPage(page, source) {
 
 async function main() {
   const sources = new Map();
+  // FSM_DOCS is a local FSM checkout, to see a change to its docs here before it's merged.
+  const local = process.env.FSM_DOCS;
   for (const file of new Set(PAGES.map((p) => p.file))) {
+    if (local) {
+      sources.set(file, await readFile(path.join(local, file), 'utf8'));
+      continue;
+    }
     const res = await fetch(`https://raw.githubusercontent.com/${REPO}/${REF}/${file}`);
     if (!res.ok) throw new Error(`Couldn't get ${file}: HTTP ${res.status}`);
     sources.set(file, await res.text());
@@ -109,7 +117,7 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   for (const [slug, text] of pages) await writeFile(path.join(OUT, `${slug}.md`), text);
-  console.log(`Pulled ${pages.length} pages from ${REPO}@${REF}`);
+  console.log(`Pulled ${pages.length} pages from ${local ?? `${REPO}@${REF}`}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
