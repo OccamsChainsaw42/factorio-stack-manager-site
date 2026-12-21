@@ -18,13 +18,17 @@ It's all on the server's **Saves** tab.
 ## Go back
 
 1. Click the autosave or save you want, then choose **Restore…**.
+
+   ![An autosave's details, with Download, Pin and Restore](../../../assets/autosave-details.png)
+
 2. Say why. It becomes the new branch's note.
+
+   ![The restore question, which says what will happen](../../../assets/restore.png)
+
 3. Choose **Restore**. The server stops, then starts on that point. Anyone playing is disconnected.
 
 The world you left is kept as **Left off here**. Changed your mind? **Undo restore** puts it back, as
 long as nothing has been played since.
-
-![The restore question, which says what will happen](../../../assets/restore.png)
 
 ## Keep something for good
 

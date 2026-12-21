@@ -1,0 +1,6 @@
+---
+// The home page has its own headline, so it doesn't get Starlight's title as well.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+---
+
+{Astro.url.pathname === '/' ? null : <Default />}

@@ -18,8 +18,10 @@ sidebar:
 
 5. When the test passes, choose **Create server**. It starts by itself.
 
-6. Copy the address from the server's card. On a machine in your own network, use the
-   LAN IP of the machine running FSM with the same port.
+   ![A passed test, which says Your server works](../../../assets/test-passed.png)
+
+6. Copy the address from the server's card. If you're on the same network as the server, use that
+   machine's LAN IP and the server's port instead, such as `192.168.1.50:34197`.
 
 7. In Factorio, choose **Multiplayer → Connect to address** and paste it.
 
@@ -38,9 +40,17 @@ Open the server and go to its **Config** tab.
 
 Without a password or a whitelist, anyone who has the address can join.
 
-## More control
+## Choose your own world
 
-**Custom** in **New server** goes step by step: the template, the world, then details and settings.
-It shows you a map of the world before you make it.
+Choose **Custom** instead of **Quick start** to set up the world yourself. You pick a template, then see
+a map of each planet before you make anything. Change the seed, the ore or the enemies, and the maps are
+drawn again.
+
+![The World step, with map previews of Nauvis, Vulcanus, Gleba, Fulgora and Aquilo](../../../assets/custom-world.png)
+
+With a modded template, FSM loads its mods first, so the maps show what they change and any planets they
+add. FSM marks this as **Experimental**.
+
+Have a map you like already? **Map string** takes a map exchange string from Factorio.
 
 Next, [let players connect from outside your network](/get-started/connect/).

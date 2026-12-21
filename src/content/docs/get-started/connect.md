@@ -24,8 +24,10 @@ in FSM. On your own network, they may need the machine's LAN IP instead.
 
 ## Give servers names
 
-With a domain on Cloudflare, players type a name such as `vanilla.example.com` and need no port. This
+With a domain on Cloudflare, players type a name such as `friends.example.com` and need no port. This
 is optional.
+
+![A server's card, with friends.example.com to copy and send to players](../../../assets/server-card.png)
 
 1. In Cloudflare, go to **My Profile → API Tokens → Create Token → Custom token**. Give it the
    permission `Zone` → `DNS` → `Edit`, and limit **Zone Resources** to your domain.
@@ -36,12 +38,14 @@ is optional.
 
 FSM now keeps a record for each server and updates your home IP when it changes.
 
+![The DNS settings for example.com, with a preview of the records](../../../assets/dns-domain.png)
+
 ### How a name finds a port
 
 Factorio looks up an SRV record for the name you type. The record holds a host name and a port:
 
 ```
-_factorio._udp.vanilla.example.com   SRV   0 0 34197   factorio-stack-manager.example.com
+_factorio._udp.friends.example.com   SRV   0 0 34197   factorio-stack-manager.example.com
 ```
 
 Every server has its own SRV record, and they all point at one shared host record that holds your

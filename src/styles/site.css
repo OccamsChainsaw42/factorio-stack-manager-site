@@ -11,6 +11,13 @@
   --sl-color-accent-low: #3a2710;
   --sl-color-accent: #b56a1c;
   --sl-color-accent-high: #f0a04a;
+  /* Notes in steel blue and tips in copper, in place of Starlight's blue and purple. */
+  --sl-color-blue-low: #1b2a39;
+  --sl-color-blue: #72aee0;
+  --sl-color-blue-high: #b9d7f0;
+  --sl-color-purple-low: #33240f;
+  --sl-color-purple: #f0a04a;
+  --sl-color-purple-high: #f8d3a4;
 }
 :root[data-theme='light'] {
   --sl-color-white: #14171c;
@@ -25,7 +32,16 @@
   --sl-color-accent-low: #f8e3cb;
   --sl-color-accent: #96500f;
   --sl-color-accent-high: #6b3808;
+  --sl-color-blue-low: #e1edf7;
+  --sl-color-blue: #3a78ad;
+  --sl-color-blue-high: #1f4a70;
+  --sl-color-purple-low: #f8e3cb;
+  --sl-color-purple: #b56a1c;
+  --sl-color-purple-high: #6b3808;
 }
+
+/* Room for screenshots of a wide screen. The home page sets its own width. */
+html { --sl-content-width: 52rem; }
 
 h1, h2, h3, .site-title {
   font-family: 'Barlow Semi Condensed', var(--__sl-font);
@@ -34,7 +50,8 @@ h1, h2, h3, .site-title {
 
 /* Screenshots of FSM. */
 .sl-markdown-content img { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; }
-.sl-markdown-content img[src*='restore.'] { max-width: min(100%, 25rem); }
-
-/* Buttons shaped like FSM's. */
-.hero .sl-link-button { border-radius: 8px; }
+/* A picture under a step stands clear of its text. */
+.sl-markdown-content li img { margin-block: 0.75rem; }
+/* Small parts of the screen, kept near the size they are in FSM. */
+.sl-markdown-content img:is([src*='restore.'], [src*='autosave-details.'], [src*='factorio-version.']) { max-width: min(100%, 26rem); }
+.sl-markdown-content img:is([src*='server-card.'], [src*='restart-countdown.'], [src*='dns-domain.'], [src*='bring-a-save-world.']) { max-width: min(100%, 40rem); }

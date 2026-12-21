@@ -23,6 +23,8 @@ mods. Your token is on your [Factorio.com profile](https://factorio.com/profile)
 1. Open **Server Templates**, then choose **New template**, or **Clone** on a built-in one.
 2. On the **Mods** tab, open **Add Mods** and search the Mod Portal. FSM offers the other mods each one
    needs.
+   ![Add Mods: search results on the left, and Krastorio 2 queued with the mods it needs on the right](../../../assets/mod-queued.png)
+
 3. Choose **Create draft**, or **Save draft** if it already is one. The mods download.
 4. Choose **Test mods**. FSM starts a temporary server and shows what went wrong, if anything did.
 5. Write a short note about what changed and choose **Publish**. This is what sends the change to your
@@ -46,6 +48,8 @@ Space Age, Quality, Elevated Rails and Recycler are switches under **Built-in Mo
 ## Mod updates
 
 Mod updates are tried out before they reach your servers:
+
+![A template's notice: 3 mod updates available, with a button to make an update draft](../../../assets/mod-updates-flag.png)
 
 1. FSM checks for new versions of your mods and marks the template when it finds some.
 2. Choose **Make an update draft**. The new versions go into a draft, not onto your servers.

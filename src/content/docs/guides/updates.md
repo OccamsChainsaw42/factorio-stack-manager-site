@@ -10,6 +10,8 @@ sidebar:
 Not without a warning. An empty server restarts right away. If anyone is playing, they get a five-minute
 countdown in chat first.
 
+![A server's card during a countdown, with Restart now, Delay 15 min and Cancel](../../../assets/restart-countdown.png)
+
 While the countdown runs, you can choose **Delay 15 min**, **Cancel** or **Restart now** on the server's
 card. If you cancel, the server shows **Restart pending** until you restart it.
 
@@ -28,10 +30,12 @@ switch off shows **Restart pending** and waits for you.
 
 A server's Factorio version comes from its template, which can do one of two things:
 
-- **Automatic updates** on: it follows **Stable** or **Experimental**, and moves to a new release once
-  the template's mods load in it. If they don't, the update waits and the template says which mods are
-  the problem.
+- **Automatic updates** on: it follows **Stable** or **Experimental**, and updates to new releases by
+  itself. FSM first checks that the template's mods work with the new version. If they don't, the
+  update waits and the template says which mods are the problem.
 - **Automatic updates** off: it stays on the version you choose.
+
+![The Factorio version setting, with Automatic updates on and Stable chosen](../../../assets/factorio-version.png)
 
 :::note
 Players need the same Factorio version as the server. If a friend can't join after an update, theirs
