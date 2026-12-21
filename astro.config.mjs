@@ -18,6 +18,7 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         PageTitle: './src/components/PageTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
       },

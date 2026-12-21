@@ -1,0 +1,96 @@
+---
+// The popup the Feedback icon opens (SocialIcons.astro): what each GitHub form is for, and a link to it.
+import { forms, newIssue } from '../feedback';
+---
+
+<dialog id="feedback" class="not-content" aria-labelledby="feedback-title">
+  <div class="body">
+    <h2 id="feedback-title">We'd love your feedback</h2>
+    <p>
+      Tell us what's working, what isn't, and what you wish FSM could do. Every report and idea helps make
+      it better, so thank you for taking the time!
+    </p>
+    <div class="forms">
+      {forms.map((form) => (
+        <a href={`${newIssue}?template=${form.template}`} target="_blank" rel="noreferrer">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">{form.icon.map((d) => <path d={d} />)}</svg>
+          <strong>{form.title}</strong>
+          <span>{form.text}</span>
+        </a>
+      ))}
+    </div>
+    <p class="note">
+      Each one opens a short form on GitHub, where the people who make FSM read and answer it. You'll need a
+      free GitHub account, and GitHub will ask you to sign in or create one if you haven't. Posts are public,
+      so don't include passwords.
+    </p>
+    <button type="button">Close</button>
+  </div>
+</dialog>
+
+<script>
+  // Without this script the icon is a plain link to GitHub's list of forms.
+  const dialog = document.querySelector<HTMLDialogElement>('#feedback')!;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.feedback-link')) {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // opening it in a new tab
+      e.preventDefault();
+      dialog.showModal();
+    });
+  }
+  // Picking a form, Close, or a click outside closes it. Escape does too.
+  dialog.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    if (target === dialog || target.closest('a, button')) dialog.close();
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(52rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    overflow: auto;
+  }
+  dialog::backdrop { background: var(--sl-color-backdrop-overlay); }
+  .body { padding: 1.5rem; line-height: 1.55; }
+  h2 { color: var(--sl-color-white); font-size: var(--sl-text-2xl); line-height: 1.2; }
+  p { margin-block: 0.75rem 1.25rem; }
+  .forms { display: grid; gap: 0.75rem; }
+  .forms a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: var(--sl-color-gray-6);
+    color: inherit;
+    text-decoration: none;
+  }
+  .forms a:hover { border-color: var(--sl-color-blue); }
+  .forms a:focus-visible { outline-offset: -2px; }
+  .forms svg { color: var(--sl-color-text-accent); }
+  .forms strong { color: var(--sl-color-white); }
+  .forms span, .note { font-size: var(--sl-text-sm); }
+  .note { margin-top: 1.25rem; color: var(--sl-color-gray-3); }
+  button {
+    display: block;
+    margin-inline-start: auto;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: none;
+    color: var(--sl-color-white);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--sl-color-blue); }
+  @media (min-width: 50rem) { .forms { grid-template-columns: repeat(3, 1fr); } }
+</style>

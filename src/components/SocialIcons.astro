@@ -1,0 +1,17 @@
+---
+// The GitHub link, then Feedback, in the top bar and in a phone's menu. Its popup is Feedback.astro.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { newIssue } from '../feedback';
+---
+
+<Default />
+<a class="feedback-link sl-flex" href={`${newIssue}/choose`} title="Feedback: report a problem or suggest an improvement" aria-haspopup="dialog">
+  <span class="sr-only">Feedback</span>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 14H5.17l-.59.59-.58.58V4h16zm-9-4h2v2h-2zm0-6h2v4h-2z"/></svg>
+</a>
+
+<style>
+  /* The same as Starlight's icon links beside it. */
+  a { color: var(--sl-color-text-accent); padding: 0.5em; margin: -0.5em; }
+  a:hover { color: var(--sl-color-white); }
+</style>

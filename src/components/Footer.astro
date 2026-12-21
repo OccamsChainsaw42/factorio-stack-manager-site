@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import Feedback from './Feedback.astro';
 ---
 
 <Default><slot /></Default>
@@ -8,6 +9,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   and you need your own copy of the game.
 </p>
 
+<Feedback />
 <dialog id="picture" aria-label="Larger picture"><button type="button" aria-label="Close"><img alt="" /></button></dialog>
 
 <script>
