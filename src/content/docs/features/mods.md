@@ -38,12 +38,12 @@ from the save, makes a new template with them, and downloads the ones it can fin
 
 ![What FSM found in the save: its Factorio version and 9 mods](../../../assets/bring-a-save-world.png)
 
-- The save becomes the new server's world.
-- FSM lists the mods it couldn't find. If you have the files, add them as custom mods.
-- Factorio doesn't warn you about missing mods. It opens the world without them, and what they added is
-  gone. FSM warns you first and keeps a copy of the world.
-- If you go back and upload a different save, FSM makes a new template and deletes the first, unless a
-  server uses it.
+The save becomes the new server's world.
+
+:::note
+FSM can't download custom or unpublished mods. Add those to the template yourself, under
+[Custom mods](#custom-mods).
+:::
 
 To add a save's mods to a template you already have, use **Add mods from save file** on its **Mods** tab.
 
