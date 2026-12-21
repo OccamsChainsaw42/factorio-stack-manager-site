@@ -30,13 +30,14 @@ separate repo: [factorio-stack-manager](https://github.com/BrennanWoodbury/facto
 
 - **Discuss, then build.** Answer questions before changing anything. When there's a real choice, give
   the options with a recommendation, and build after a clear go-ahead.
-- **Commit only when asked.** The exception is "add to todo: …": add that item to `TODO.md` and commit
-  it by itself straight away, without pushing.
+- **Commit only when asked,** with two exceptions: "make that a rule" (below) and "add to todo: …". For
+  the second, add that item to `TODO.md` and commit it by itself straight away, without pushing.
 - **Changes to working docs get their own commit.** A change to this file, a skill or another doc about
   how we work is committed by itself, one commit per change, never mixed in with the site.
 - **"Review todo" means show `TODO.md`,** with no analysis.
 - **"Make that a rule" means write it in this file.** When the user asks for something to be a rule, add it
   here in the section it fits, in plain words, and say where it went. Agreeing to it in chat isn't enough.
+  Commit it straight away, without asking and without pushing.
 - **Before launch, commits go straight to `main`. After launch, every change goes through a PR,** so
   the build and link check run before anything is live.
 - **Get sign-off before opening a PR.** Show the exact title and body, ask "Should I open this PR as
