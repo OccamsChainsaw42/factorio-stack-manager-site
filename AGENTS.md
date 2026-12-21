@@ -59,12 +59,20 @@ The Features categories, and what belongs in each:
 - **Never break a published link.** Once a page or heading is live, its address must keep working for good.
   Installed copies of FSM link to them and can't be changed, and so do bookmarks, posts and search results.
 - **Moving, renaming, merging or removing a page:** map its old address to the closest new place, under
-  `redirects` in `astro.config.mjs`: `redirects: { '/features/old-name/': '/features/new-name/' }`. If the
-  page had headings of its own, put each old one on the new page too, as below.
+  `redirects` in `astro.config.mjs`: `redirects: { '/features/old-name/': '/features/new-name/' }`. That
+  drops the `#heading` part and opens the top of the new page.
+- **If the old page had headings,** keep them working: instead of a `redirects` entry, put a page at the old
+  address (`src/pages/features/old-name.astro`) with only the lines below, and give the new page each old id.
+
+  ```html
+  <meta charset="utf-8" /><title>Moved</title><link rel="canonical" href="/features/new-name/" />
+  <script is:inline>location.replace('/features/new-name/' + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0;url=/features/new-name/" /></noscript>
+  ```
 - **Renaming or moving a heading:** keep the old address by putting `<span id="old-heading"></span>` on its
   own line above the new heading. If the section went to another page, leave the old id on the old page,
   beside a link to where it went.
-- **Never take a redirect or an old id away.** If the place it points to moves, point it at the new place.
+- **Never take a redirect, a forwarding page or an old id away.** If the place it points to moves, point it at the new place.
 - **Before pushing a change to a page or heading,** open its old address in the built site and check that it
   lands in the right place. The build checks links inside the site, not links from FSM or elsewhere. FSM's
   are listed in its `frontend/src/website.ts`.
