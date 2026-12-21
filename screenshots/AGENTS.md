@@ -113,5 +113,5 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | `notification-history` | Five example notifications | features/managing-fsm |
 | `fsm-logs` | FSM's log settings and live log | features/managing-fsm |
 | `schedules` | The Schedules part of Advanced | features/managing-fsm |
-| `home/servers`, `home/console`, `home/commands` | parts cut from `dashboard` and `console` | the home page |
+| `home/console` | a part cut from `console` | the home page, which also uses `dashboard`, `mod-queued` and `saves` |
 | `home/<planet>` | map previews: Space Age's come from `custom-world`, the others from `modded-planets/` | the home page |
