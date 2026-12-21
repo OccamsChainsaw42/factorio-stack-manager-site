@@ -28,13 +28,13 @@ const worlds = [
 ];
 
 const features = [
-  { id: 'servers', name: 'Servers', text: "See who's playing, and start or stop any server.", href: '/get-started/first-server/', link: 'Make your first server',
+  { id: 'servers', name: 'Servers', text: "See who's playing, and start or stop any server.", href: '/features/server-dashboard/', link: 'Server Dashboard',
     image: dashboard, alt: 'The Servers page: five servers, four of them running, with players online' },
-  { id: 'mods', name: 'Mods', text: 'Search the Mod Portal. FSM adds the other mods each one needs.', href: '/guides/mods/', link: 'Mods and templates',
+  { id: 'mods', name: 'Mods', text: 'Search the Mod Portal. FSM adds the other mods each one needs.', href: '/features/mods/', link: 'Mods',
     image: mods, alt: 'A mod search, with Krastorio 2 and the mods it needs ready to add' },
-  { id: 'console', name: 'Console', text: 'Run commands and chat with players from your browser.', href: '/guides/console/', link: 'Console and logs',
+  { id: 'console', name: 'Console', text: 'Run commands and chat with players from your browser.', href: '/features/console-and-history/', link: 'Console, logs and history',
     image: console, alt: 'The Console, with commands and their answers' },
-  { id: 'saves', name: 'Saves', text: 'Go back to any autosave FSM has kept. It keeps the world you left, too.', href: '/guides/saves/', link: 'Saves and timelines',
+  { id: 'saves', name: 'Saves', text: 'Go back to any autosave FSM has kept. It keeps the world you left, too.', href: '/features/saves/', link: 'Saves and timelines',
     image: saves, alt: "The Saves tab, with a world's autosaves and its two branches" },
 ];
 
@@ -128,6 +128,7 @@ docker compose up -d`;
           ))}
         </div>
       </div>
+      <p class="after"><a href="/features/server-dashboard/">See every feature</a></p>
     </section>
 
     <section class="band">
@@ -145,7 +146,7 @@ docker compose up -d`;
       <h2>See your world before you make it, even with mods</h2>
       <p class="intro">
         FSM draws every planet from your seed and map settings, with your mods loaded. Planets your mods add get a map too.{' '}
-        <a href="/get-started/first-server/#choose-your-own-world">Choose your own world</a>
+        <a href="/features/maps/">Maps and world generation</a>
       </p>
       <h3 class="row">Space Age</h3>
       <ul class="planets">

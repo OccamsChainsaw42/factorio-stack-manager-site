@@ -27,6 +27,22 @@ export default defineConfig({
       // Each group is a tab.
       sidebar: [
         {
+          label: 'Features',
+          items: [
+            'features/server-dashboard',
+            'features/creating-servers',
+            'features/maps',
+            'features/server-templates',
+            'features/mods',
+            'features/updates-and-restarts',
+            'features/saves',
+            'features/console-and-history',
+            'features/server-settings',
+            'features/networking',
+            'features/managing-fsm',
+          ],
+        },
+        {
           label: 'Get started',
           items: ['get-started/docker-compose', 'get-started/unraid', 'get-started/first-server', 'get-started/connect'],
         },

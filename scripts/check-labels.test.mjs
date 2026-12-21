@@ -17,4 +17,6 @@ test('a number stands in for a value in FSM\'s text, and other words do not', ()
   assert.ok(hasName(known, 'Delay 15 min'));
   assert.ok(!hasName(known, 'Delay a few min'));
   assert.ok(!hasName(known, 'Anything'));
+  assert.ok(hasName(new Set(['Restart all ({{length}})']), 'Restart all'));
+  assert.ok(hasName(new Set(['Edit as JSON…']), 'Edit as JSON'));
 });

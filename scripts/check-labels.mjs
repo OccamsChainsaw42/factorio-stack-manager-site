@@ -11,7 +11,9 @@ const OUTSIDE = new Set([
   'UDP', 'Multiplayer', 'Connect to address', 'Browse LAN games',
   'My Profile', 'API Tokens', 'Create Token', 'Custom token', 'Zone Resources', 'Zone ID',
   'Apps', 'Install', 'Apply', 'Factorio Stack Manager', 'Host', 'Bridge',
-  'Re-pull image', 'Repository',
+  'Re-pull image', 'Repository', 'Death world', 'Rail world', 'Ribbon world',
+  // FSM's, but not in its strings file as written: a name set in code, and a time in words.
+  'Admin', 'Restart in 5 minutes',
 ]);
 
 /** Bold names in a page, with "A → B" split into its parts. Bold text ending in . , ? or ! is prose. */
@@ -27,10 +29,11 @@ export function allStrings(value) {
   return typeof value === 'string' ? [value] : Object.values(value).flatMap(allStrings);
 }
 
-/** Whether FSM has this name. A string with a {{value}} in it matches any value there. */
+/** Whether FSM has this name, leaving out a "(…)" or "…" at the end of its own. A string with a {{value}} in it matches any value there. */
 export function hasName(known, name) {
   if (known.has(name)) return true;
   return [...known].some((s) => {
+    if (s.replace(/(\s*\([^)]*\)|…)$/, '') === name) return true;
     if (!s.includes('{{') || !/[A-Za-z]{3}/.test(s.replace(/\{\{\w+\}\}/g, ''))) return false;
     const parts = s.split(/\{\{\w+\}\}/).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return new RegExp(`^${parts.join('\\d+')}$`).test(name);

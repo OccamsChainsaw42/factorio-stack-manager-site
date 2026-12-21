@@ -2,7 +2,7 @@
 import { open, base, mask, safe } from './lib.mjs';
 import fs from 'node:fs';
 export { base, safe };
-export const MODS=JSON.parse(fs.readFileSync('mods.json','utf8'));
+export const MODS=JSON.parse(fs.readFileSync(new URL('mods.json',import.meta.url),'utf8'));
 const sub={'Friday Friends':'friends','Solo':'solo','Blueprint World':'blueprints','Family World':'family','Modded Run':'modded'};
 const who={'Friday Friends':['mira','oskar_b','trainwreck'],'Family World':['dad','june'],'Modded Run':['mira'],'Blueprint World':[]};
 const hours={'Friday Friends':17.4,'Solo':18.2,'Blueprint World':9.7,'Family World':22.5,'Modded Run':21.6};
@@ -16,7 +16,7 @@ export async function stage(o={}){
  const pack=(await raw('/modpacks')).modpacks.find(m=>m.name==='Big Mod Pack')?.id;
  const flags={dns:true,updates:true,account:true,mods:true,...o.flags};
  const on=(re,fn)=>c.route(re,async r=>{if(r.request().method()!=='GET')return r.continue();try{const res=await r.fetch();if(!/json/.test(res.headers()['content-type']||''))return r.fulfill({response:res});const d=JSON.parse(mask(await res.text()));fn(d,new URL(r.request().url()));await r.fulfill({response:res,json:d})}catch{await r.abort().catch(()=>{})}});
- await on(/\/api\/system\/status$/,d=>{if(flags.dns)d.dns={enabled:true,baseDomain:'example.com',hostRecord:'factorio-stack-manager.example.com'};d.ports.game.range=[34197,34297]});
+ await on(/\/api\/system\/status$/,d=>{if(flags.dns)d.dns={enabled:true,baseDomain:'example.com',hostRecord:'factorio-stack-manager.example.com'};d.ports.game.range=[34197,34297];d.lan={hostNetwork:true,addresses:['192.168.1.50']}});
  await on(/\/api\/servers(\/[0-9a-f]{8})?(\?.*)?$/,d=>{for(const x of d.servers??[d.server??d]){const n=x?.name;if(!sub[n])continue;if(flags.dns){x.subdomain=sub[n];x.connectHost=sub[n]+'.example.com'}x.gamePort=34197+Object.keys(sub).indexOf(n);x.playTime={seconds:hours[n]*3600,at:ago(.05)};x.diskBytes=disk[n];x.hasFactorioCredentials=true;if(n==='Friday Friends')x.hasPassword=true;if(n==='Family World')x.whitelistCount=4}});
  await on(/\/api\/servers\/[0-9a-f]{8}\/status$/,(d,u)=>{const n=name(d.id);if(d.running&&who[n]!==undefined){d.players={count:who[n].length,names:who[n]};delete d.playersError;d.startedAt=ago(upH[n])}});
  const fakeMods=MODS.map(m=>({name:m.name,enabled:true,version:null}));const ups=MODS.filter(m=>m.to).map(m=>({name:m.name,from:m.from,to:m.to}));
@@ -32,7 +32,7 @@ export async function stage(o={}){
    for(const q of d.points){const s=q.after??0;for(const k of ['at','modifiedAt'])q[k]=ago(h(s)+(q.kind==='starting'?30:.02));q.ticks=q.kind==='starting'?0:tick(s);q.sizeBytes=q.kind==='starting'?8.3e5:24.1e6}
    for(const r of d.runs){r.startedAt=ago(r.sourceSerial?h(r.sourceSerial)-.02:30)}
    if(d.world){d.world.modifiedAt=ago(h(max)+.03);d.world.ticks=tick(max);d.world.sizeBytes=24.6e6}d.diskBytes=1.31e9;d.trees.forEach(t=>{t.createdAt=ago(30)})});
- const lib=(n)=>`lib/${n}.png`;const taken=[];
+ const lib=(n)=>`out/${n}.png`;const taken=[];
  const calm=()=>p.addStyleTag({content:'.toast,.toasts{display:none!important}*{caret-color:transparent!important}'}).catch(()=>{});
  const go=async(u,keep)=>{await p.goto(base+u);await p.waitForTimeout(2200);if(!keep)for(const g of await p.getByRole('button',{name:'Got it'}).all())await g.click().catch(()=>{});await calm();await p.waitForTimeout(400)};
  const clean=()=>p.evaluate(name=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const v=n.nodeValue.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,m=>['192.168.1.50','127.0.0.1'].includes(m)?m:'203.0.113.10').replace(new RegExp(name,'gi'),'player');if(v!==n.nodeValue)n.nodeValue=v}},process.env.HIDE_NAME);
@@ -43,6 +43,6 @@ export async function stage(o={}){
  const panel=t=>p.locator('.panel',{hasText:t}).last();const dlg=()=>p.locator('[role=dialog],[role=alertdialog]').last();
  const btn=n=>p.getByRole('button',{name:n}).first();
  // One failed picture doesn't stop the rest.
- const part=async(n,fn)=>{try{await fn()}catch(e){console.log('FAILED',n,e.message.split('\n')[0]);await p.screenshot({path:'look/fail-'+n+'.png'}).catch(()=>{})}await p.setViewportSize({width:1920,height:1080})};
+ const part=async(n,fn)=>{try{await fn()}catch(e){console.log('FAILED',n,e.message.split('\n')[0]);await p.screenshot({path:'out/failed-'+n+'.png'}).catch(()=>{})}await p.setViewportSize({width:1920,height:1080})};
  return {...s,raw,id,pack,go,full,crop,panel,dlg,btn,part,flags,done:async()=>{console.log('taken',taken.join(' '));await s.b.close()}};
 }
