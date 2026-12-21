@@ -35,7 +35,8 @@ they added is gone. FSM warns you first and keeps a copy of the world.
 :::
 
 If you have the mod's file, open the new template, choose **Edit in a draft**, and add it under
-**Mods → Custom Mods** with **Upload mods**. Then test, publish and start the server.
+**Mods → Custom Mods** with **Upload mods**. Choose **Test mods**, then
+**Publish** to send it to your server, and start the server.
 
 ## Moving a server between two FSMs
 

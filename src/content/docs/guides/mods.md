@@ -25,7 +25,8 @@ mods. Your token is on your [Factorio.com profile](https://factorio.com/profile)
    needs.
 3. Choose **Create draft**, or **Save draft** if it already is one. The mods download.
 4. Choose **Test mods**. FSM starts a temporary server and shows what went wrong, if anything did.
-5. Write a short note about what changed and choose **Publish**.
+5. Write a short note about what changed and choose **Publish**. This is what sends the change to your
+   servers. It doesn't share anything online.
 
 New servers can use the template now. To move a server you already have, open its **General** tab and
 choose the template there.
@@ -36,15 +37,22 @@ Already have a world with the mods you want? **Add mods from save file** reads t
 
 ## Change a template
 
-Choose **Edit in a draft**. Servers keep using the published version while you work on the draft, and
-get the new one the next time they start after you publish.
+Choose **Edit in a draft**. A draft is a separate copy, so your servers don't change while you work on
+it. When you choose **Publish**, they get the new version the next time they start. By default, FSM
+[restarts them for you](/guides/updates/).
 
 Space Age, Quality, Elevated Rails and Recycler are switches under **Built-in Mods**.
 
 ## Mod updates
 
-FSM checks for newer releases of your mods and marks the template when it finds some. It never changes
-mods by itself. Choose **Make an update draft**, test it, then publish.
+Mod updates are tried out before they reach your servers:
+
+1. FSM checks for new versions of your mods and marks the template when it finds some.
+2. Choose **Make an update draft**. The new versions go into a draft, not onto your servers.
+3. Choose **Test mods** to try them on a temporary server.
+4. Choose **Publish** to send them to your servers.
+
+Until that last step, your servers keep the versions they have.
 
 Players need the same mods as the server. When they join, Factorio offers to download the ones from
 the Mod Portal.
