@@ -2,10 +2,6 @@
 
 ## Before launch
 
-- Guide: your first server, from the new-server wizard to a friend joining.
-- Guide: mods and templates.
-- Guide: saves and timelines.
-- Screenshots from a local FSM, with made-up server names, for the home page and guides.
 - Follow the Docker Compose and Unraid install steps on a clean machine.
 - Tell Brennan about the site.
 - Create the GitHub repo, turn on Pages, and point `factorio-stack-manager.com` at it.
