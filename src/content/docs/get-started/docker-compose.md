@@ -43,11 +43,12 @@ docker compose up -d
 ```
 
 Your Factorio servers keep running while FSM restarts. In Portainer, redeploy the stack with
-**Re-pull image** on. [Upgrading](/reference/upgrading/) covers image tags and rolling back.
+**Re-pull image** on. [Upgrading](/reference/upgrading/) covers rolling back, and [Image tags](/reference/image-tags/)
+how to choose a version.
 
 :::caution[Upgrading an older install?]
 The web UI moved from port 8080 to 34190 unless `WEB_PORT` is set. Read
-[Docker Compose now uses host networking](/reference/upgrading/#docker-compose-now-uses-host-networking)
+[Docker Compose now uses host networking](/reference/upgrading-to-2-4/#docker-compose-now-uses-host-networking)
 first, above all if you use a reverse proxy.
 :::
 

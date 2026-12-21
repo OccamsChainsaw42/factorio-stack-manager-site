@@ -55,3 +55,8 @@ h1, h2, h3, .site-title {
 /* Small parts of the screen, kept near the size they are in FSM. */
 .sl-markdown-content img:is([src*='restore.'], [src*='autosave-details.'], [src*='factorio-version.']) { max-width: min(100%, 26rem); }
 .sl-markdown-content img:is([src*='server-card.'], [src*='restart-countdown.'], [src*='dns-domain.'], [src*='bring-a-save-world.']) { max-width: min(100%, 40rem); }
+
+/* On a phone, a table scrolls sideways rather than squeezing its explanations into a strip. */
+@media (max-width: 50rem) {
+  .sl-markdown-content td:nth-child(3) { min-width: 13rem; }
+}

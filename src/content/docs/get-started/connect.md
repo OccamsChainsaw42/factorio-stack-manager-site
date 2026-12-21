@@ -62,4 +62,4 @@ Compose.
 ## If a name works for friends but not for you
 
 Many home routers can't send your own traffic back in through your public address. Troubleshooting has
-[three fixes](/reference/troubleshooting/#cant-connect-by-domain-name-from-the-same-network-as-the-host).
+[three fixes](/reference/troubleshooting/#a-name-works-for-friends-but-not-for-you).

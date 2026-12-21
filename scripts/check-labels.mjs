@@ -1,4 +1,4 @@
-// Lists bold names on the hand-written pages that the latest FSM release doesn't have.
+// Lists bold names on the site's pages that the latest FSM release doesn't have.
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,14 +11,14 @@ const OUTSIDE = new Set([
   'UDP', 'Multiplayer', 'Connect to address', 'Browse LAN games',
   'My Profile', 'API Tokens', 'Create Token', 'Custom token', 'Zone Resources', 'Zone ID',
   'Apps', 'Install', 'Apply', 'Factorio Stack Manager', 'Host', 'Bridge',
-  'Re-pull image',
+  'Re-pull image', 'Repository',
 ]);
 
-/** Bold names in a page, with "A → B" split into its parts. Bold sentences (ending in . or ?) are prose. */
+/** Bold names in a page, with "A → B" split into its parts. Bold text ending in . , ? or ! is prose. */
 export function boldNames(markdown) {
   return [...markdown.matchAll(/\*\*([^*\n]+)\*\*/g)]
     .map((m) => m[1].trim().replace(/:$/, ''))
-    .filter((name) => !/[.?!]$/.test(name))
+    .filter((name) => !/[.,?!]$/.test(name))
     .flatMap((name) => name.split('→').map((part) => part.trim()));
 }
 
@@ -52,7 +52,7 @@ async function main() {
     ...allStrings(JSON.parse(builtins)),
     ...[...template.matchAll(/<Config Name="([^"]+)"/g)].map((m) => m[1]),
   ]);
-  const files = (await readdir(DOCS, { recursive: true })).filter((f) => /\.mdx?$/.test(f) && !f.startsWith('reference'));
+  const files = (await readdir(DOCS, { recursive: true })).filter((f) => /\.mdx?$/.test(f));
   let missing = 0;
   for (const file of files.sort()) {
     for (const name of new Set(boldNames(await readFile(path.join(DOCS, file), 'utf8')))) {

@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Picks up doc changes from FSM releases.
-  schedule:
-    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
