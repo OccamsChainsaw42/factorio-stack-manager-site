@@ -3,3 +3,7 @@ dist/
 .astro/
 # Pulled from the FSM repo by scripts/pull-docs.mjs
 src/content/docs/reference/
+# Private settings, such as the Cloudflare token
+.env
+.env.*
+!.env.example
