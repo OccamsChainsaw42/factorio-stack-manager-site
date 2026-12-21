@@ -11,7 +11,6 @@
   --sl-color-accent-low: #3a2710;
   --sl-color-accent: #b56a1c;
   --sl-color-accent-high: #f0a04a;
-  --fsm-signal: #6fcb6e;
 }
 :root[data-theme='light'] {
   --sl-color-white: #14171c;
@@ -26,47 +25,11 @@
   --sl-color-accent-low: #f8e3cb;
   --sl-color-accent: #96500f;
   --sl-color-accent-high: #6b3808;
-  --fsm-signal: #24752a;
 }
 
 h1, h2, h3, .site-title {
   font-family: 'Barlow Semi Condensed', var(--__sl-font);
   font-weight: 600;
-}
-
-/* Home: three server names and the port each one leads to. */
-.routes {
-  width: 100%;
-  font-size: var(--sl-text-sm);
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 8px;
-  background: var(--sl-color-gray-6);
-  overflow: hidden;
-}
-.routes p { margin: 0; padding: 0.75rem 1rem; color: var(--sl-color-gray-3); }
-.routes ul { list-style: none; margin: 0; padding: 0; }
-.routes li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--sl-color-gray-5);
-}
-.routes li::before {
-  content: '';
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--fsm-signal);
-}
-.routes strong { color: var(--sl-color-white); font-weight: 600; }
-.routes code { margin-inline-start: auto; color: var(--sl-color-text-accent); background: none; }
-
-/* On a phone the headline and buttons come first. */
-@media (max-width: 49.99rem) {
-  .hero > .hero-html { order: 3; width: 100%; }
 }
 
 /* Screenshots of FSM. */

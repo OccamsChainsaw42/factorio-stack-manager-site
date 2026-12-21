@@ -1,20 +1,10 @@
 ---
 title: Factorio Stack Manager
-description: A self-hosted web app that runs many Factorio servers on one home machine, each with its own name.
+description: A free, self-hosted web app that runs many Factorio servers on one machine and keeps them and their mods up to date.
 template: splash
 hero:
-  title: Every Factorio server you want, on one machine
-  tagline: A free, self-hosted web app that sets up, updates and restarts your servers. Friends join by name, with no port number to type.
-  image:
-    html: |
-      <div class="routes">
-        <p>What your friends type, and where it leads</p>
-        <ul>
-          <li><strong>vanilla.example.com</strong><code>UDP 34197</code></li>
-          <li><strong>space-age.example.com</strong><code>UDP 34198</code></li>
-          <li><strong>pyanodons.example.com</strong><code>UDP 34199</code></li>
-        </ul>
-      </div>
+  title: Run all your Factorio servers from one place
+  tagline: A free, self-hosted web app for one server or many. Start them, keep them and their mods up to date, and use their consoles, all from your browser.
   actions:
     - text: Install with Docker
       link: /get-started/docker-compose/
@@ -26,31 +16,55 @@ hero:
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-![The Servers page: three servers grouped by template, each with its own name, status and buttons](../../assets/dashboard.png)
+## Many servers, one machine
 
-## What it takes care of
+Start something new without giving up the world you have:
 
-**Names instead of ports.** Give FSM a Cloudflare domain and it keeps a DNS record for every server,
-even when your home IP changes. No domain? Players connect by IP and port. [Letting players connect](/get-started/connect/).
+- **Survival and blueprints.** Design in a blueprint world while your survival world carries on.
+- **Friends and solo.** Keep one world for playing together, and another for when your schedules don't
+  line up.
+- **Vanilla and modded.** Try a big mod pack without ending your vanilla playthrough.
+- **Kids and speedruns.** Keep a relaxed world to play with your kids, and another for your speedrun
+  attempts.
 
-**Mods in one place.** A Server Template holds the mods, Factorio version and settings that servers
-share. FSM downloads mods from the Mod Portal, and tests a changed template on a temporary server
-before you publish it. [Mods and templates](/guides/mods/).
+Each server has its own world, saves and settings, and can use different mods or another Factorio
+version.
 
-**Going back is safe.** Every world has a timeline of autosaves and saves. Restore any of them, and
-FSM keeps the world you were playing first. [Saves and timelines](/guides/saves/).
+![The Servers page: Friday Friends, Solo and Blueprint World on Space Age, and Modded Run on its own mods](../../assets/dashboard.png)
 
-**No surprise restarts.** An empty server restarts at once. With players on, they get a
-countdown in chat that you can delay or cancel. [Updates and restarts](/guides/updates/).
+[Make your first server](/get-started/first-server/)
 
-**Your existing world.** Upload a save from another host. FSM reads its mods and version, and
-downloads the mods it can find. [Bring an existing world](/guides/existing-world/).
+## Updates without the busywork
 
-## Start here
+**Mods:** FSM finds new versions of your mods for you. You update and test them on a temporary copy
+first, so your servers keep running the old versions until you send them the new ones.
+
+**Factorio:** FSM moves your servers to new releases by itself, once their mods load in them.
+
+If anyone is playing, they get a countdown before a restart.
+
+[Mods and templates](/guides/mods/) · [Updates and restarts](/guides/updates/)
+
+## A console in your browser
+
+Run commands, chat with players and watch the log live. There's no SSH and no RCON client to set up.
+
+![The Console tab: commands and their answers above the server's live log](../../assets/console.png)
+
+[Console and logs](/guides/console/)
+
+## Also included
+
+- **Go back in time.** Restore any autosave, and FSM keeps the world you left.
+  [Saves and timelines](/guides/saves/)
+- **Bring your world.** Upload a save from another host, and FSM downloads the mods it can find.
+  [Bring an existing world](/guides/existing-world/)
+- **Server names.** With a Cloudflare domain, friends join by name instead of IP and port.
+  [Letting players connect](/get-started/connect/)
+
+## Install it
 
 <CardGrid>
   <LinkCard title="Docker Compose" href="/get-started/docker-compose/" description="Any Linux machine with Docker, on Intel, AMD or ARM64." />
   <LinkCard title="Unraid" href="/get-started/unraid/" description="Install the container and set a password." />
-  <LinkCard title="Your first server" href="/get-started/first-server/" description="From New server to joining it in Factorio." />
-  <LinkCard title="Troubleshooting" href="/reference/troubleshooting/" description="When a name works for friends but not for you." />
 </CardGrid>
