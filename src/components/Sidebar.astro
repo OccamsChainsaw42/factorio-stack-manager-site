@@ -10,6 +10,19 @@ const open = tabsOf(sidebar).find((tab) => tab.current)?.entries ?? sidebar;
 
 <div class="sl-hidden md:sl-block"><SidebarSublist sublist={open} /></div>
 <div class="md:sl-hidden">
+  <a class="home-link" href="/">Home</a>
   <SidebarSublist sublist={sidebar} />
   <MobileMenuFooter />
 </div>
+
+<style>
+  .home-link {
+    display: block;
+    margin-bottom: 0.75rem;
+    padding: 0.2em 0.5rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

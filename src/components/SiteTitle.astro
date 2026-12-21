@@ -1,5 +1,5 @@
 ---
-// The site's name, then the tabs. On a phone the tabs are headings in the menu instead (Sidebar.astro).
+// The site's name, then Home and the tabs. On a phone the tabs are headings in the menu instead (Sidebar.astro).
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
 import { tabsOf } from '../tabs';
 
@@ -9,6 +9,7 @@ const tabs = tabsOf(Astro.locals.starlightRoute.sidebar);
 <div class="bar">
   <Default />
   <nav class="tabs" aria-label="Sections">
+    <a href="/" aria-current={Astro.url.pathname === '/' ? 'true' : undefined}>Home</a>
     {tabs.map((tab) => <a href={tab.href} aria-current={tab.current ? 'true' : undefined}>{tab.label}</a>)}
   </nav>
 </div>
