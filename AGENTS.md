@@ -16,9 +16,6 @@ separate repo: [factorio-stack-manager](https://github.com/BrennanWoodbury/facto
   and the API are written and organized here. FSM's repo links to them instead of keeping its own copy.
   Only docs for people working on the code stay there.
 - **One copy of each fact.** Link to the page that has it instead of repeating it.
-- **Some reference pages haven't moved here yet.** The build still copies `src/content/docs/reference/`
-  from FSM's repo, so change those there for now. When one moves, write it here as a normal page, take
-  it out of `scripts/pull-docs.mjs`, and replace the text in FSM's repo with a link.
 
 ## Look
 
@@ -59,8 +56,7 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -e ASTRO_TELEMETRY_DISABLED=1 
   -v "$PWD":/site -w /site node:26 sh -c 'npm ci && npm test && npm run build'
 ```
 
-The build pulls FSM's docs, so it needs the internet. It fails on a broken internal link, a heading
-that's gone, or an FSM section that was renamed.
+The build fails on a broken internal link or a heading that's gone.
 
 ## Workflows
 
