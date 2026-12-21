@@ -1,0 +1,60 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="disclaimer">
+  Factorio is a trademark of Wube Software. This project isn't affiliated with or endorsed by Wube,
+  and you need your own copy of the game.
+</p>
+
+<dialog id="picture" aria-label="Larger picture"><button type="button" aria-label="Close"><img alt="" /></button></dialog>
+
+<script>
+  // A picture opens at full size. Click it again, click outside it, or press Escape to close.
+  const dialog = document.querySelector<HTMLDialogElement>('#picture')!;
+  const large = dialog.querySelector('img')!;
+  dialog.addEventListener('click', () => dialog.close());
+  for (const img of document.querySelectorAll<HTMLImageElement>('.sl-markdown-content img')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'enlarge';
+    button.title = 'Show larger';
+    img.replaceWith(button);
+    button.append(img);
+    button.addEventListener('click', () => {
+      large.src = img.src;
+      large.alt = img.alt;
+      dialog.showModal();
+    });
+  }
+</script>
+
+<style>
+  .disclaimer {
+    margin-top: 2rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  dialog {
+    max-width: 96vw;
+    max-height: 96vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: none;
+    overflow: auto;
+  }
+  dialog::backdrop { background: var(--sl-color-backdrop-overlay); }
+  dialog button { display: block; padding: 0; border: 0; background: none; cursor: zoom-out; }
+  dialog img { display: block; max-width: 95vw; max-height: 94vh; }
+  :global(.enlarge) {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+</style>

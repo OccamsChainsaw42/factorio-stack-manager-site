@@ -1,0 +1,56 @@
+---
+title: Factorio Stack Manager
+description: A self-hosted web app that runs many Factorio servers on one home machine, each with its own name.
+template: splash
+hero:
+  title: Every Factorio server you want, on one machine
+  tagline: A free, self-hosted web app that sets up, updates and restarts your servers. Friends join by name, with no port number to type.
+  image:
+    html: |
+      <div class="routes">
+        <p>What your friends type, and where it leads</p>
+        <ul>
+          <li><strong>vanilla.example.com</strong><code>UDP 34197</code></li>
+          <li><strong>space-age.example.com</strong><code>UDP 34198</code></li>
+          <li><strong>pyanodons.example.com</strong><code>UDP 34199</code></li>
+        </ul>
+      </div>
+  actions:
+    - text: Install with Docker
+      link: /get-started/docker-compose/
+      icon: right-arrow
+    - text: Install on Unraid
+      link: /get-started/unraid/
+      variant: secondary
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+![The Servers page: three servers grouped by template, each with its own name, status and buttons](../../assets/dashboard.png)
+
+## What it takes care of
+
+**Names instead of ports.** Give FSM a Cloudflare domain and it keeps a DNS record for every server,
+even when your home IP changes. No domain? Players connect by IP and port. [Letting players connect](/get-started/connect/).
+
+**Mods in one place.** A Server Template holds the mods, Factorio version and settings that servers
+share. FSM downloads mods from the Mod Portal, and tests a changed template on a temporary server
+before you publish it. [Mods and templates](/guides/mods/).
+
+**Going back is safe.** Every world has a timeline of autosaves and saves. Restore any of them, and
+FSM keeps the world you were playing first. [Saves and timelines](/guides/saves/).
+
+**No surprise restarts.** An empty server restarts at once. With players on, they get a
+countdown in chat that you can delay or cancel. [Updates and restarts](/guides/updates/).
+
+**Your existing world.** Upload a save from another host. FSM reads its mods and version, and
+downloads the mods it can find. [Bring an existing world](/guides/existing-world/).
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Docker Compose" href="/get-started/docker-compose/" description="Any Linux machine with Docker, on Intel, AMD or ARM64." />
+  <LinkCard title="Unraid" href="/get-started/unraid/" description="Install the container and set a password." />
+  <LinkCard title="Your first server" href="/get-started/first-server/" description="From New server to joining it in Factorio." />
+  <LinkCard title="Troubleshooting" href="/reference/troubleshooting/" description="When a name works for friends but not for you." />
+</CardGrid>

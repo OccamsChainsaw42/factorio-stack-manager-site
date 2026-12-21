@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Pulled from the FSM repo by scripts/pull-docs.mjs
+src/content/docs/reference/

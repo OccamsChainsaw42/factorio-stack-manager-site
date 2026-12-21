@@ -1,0 +1,46 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import linksValidator from 'starlight-links-validator';
+
+export default defineConfig({
+  site: 'https://factorio-stack-manager.com',
+  integrations: [
+    starlight({
+      title: 'Factorio Stack Manager',
+      description: 'Run many Factorio servers on one home machine, each with its own name.',
+      logo: { src: './src/logo.svg', alt: '' },
+      favicon: '/favicon.svg',
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/BrennanWoodbury/factorio-stack-manager' },
+      ],
+      customCss: ['@fontsource/barlow-semi-condensed/600.css', './src/styles/site.css'],
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        Footer: './src/components/Footer.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+      },
+      // Fails the build on a broken link or a heading that no longer exists.
+      plugins: [linksValidator({ errorOnLocalLinks: false })],
+      routeMiddleware: './src/routeData.ts',
+      // Each group is a tab.
+      sidebar: [
+        {
+          label: 'Get started',
+          items: ['get-started/docker-compose', 'get-started/unraid', 'get-started/first-server', 'get-started/connect'],
+        },
+        { label: 'Guides', items: ['guides/existing-world', 'guides/mods', 'guides/saves', 'guides/updates'] },
+        {
+          label: 'Reference',
+          items: [
+            'reference/troubleshooting',
+            'reference/upgrading',
+            'reference/environment-variables',
+            'reference/multiple-fsms',
+            'reference/api',
+          ],
+        },
+      ],
+    }),
+  ],
+});

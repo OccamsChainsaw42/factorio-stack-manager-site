@@ -1,0 +1,11 @@
+---
+// Dark unless the visitor picked a theme: a first visit stores "dark" before Starlight reads it.
+import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+
+<script is:inline>
+  try {
+    if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark');
+  } catch {}
+</script>
+<Default />

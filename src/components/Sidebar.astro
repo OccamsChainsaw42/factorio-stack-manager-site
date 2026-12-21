@@ -1,0 +1,15 @@
+---
+// Only the open tab's pages. A phone has no tab bar, so its menu lists every tab.
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import { tabsOf } from '../tabs';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const open = tabsOf(sidebar).find((tab) => tab.current)?.entries ?? sidebar;
+---
+
+<div class="sl-hidden md:sl-block"><SidebarSublist sublist={open} /></div>
+<div class="md:sl-hidden">
+  <SidebarSublist sublist={sidebar} />
+  <MobileMenuFooter />
+</div>
