@@ -33,7 +33,8 @@ Next, [make your first server](/get-started/first-server/).
 ## The data folder
 
 FSM keeps its database and every server's saves, mods and settings in `/opt/factorio-tools-manager`.
-To use another folder, set `FSM_DATA_DIR` in `.env` before the first start.
+To use another folder, set `FSM_DATA_DIR` in `.env` before the first start. On Unraid, it's the container's
+**Appdata** path.
 
 ## Update
 

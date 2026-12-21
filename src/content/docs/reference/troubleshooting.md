@@ -67,6 +67,10 @@ Read its container log. On Unraid, choose **Logs** on the container. Otherwise, 
 docker logs --tail 50 factorio-stack-manager
 ```
 
+If the container is gone, look in `logs/startup-failure.log` in FSM's
+[data folder](/get-started/docker-compose/#the-data-folder). FSM keeps the reason for a failed start there until it
+next starts properly.
+
 If it says the database needs a newer build, see
 [If FSM won't start after rolling back](/reference/upgrading/#if-fsm-wont-start-after-rolling-back).
 

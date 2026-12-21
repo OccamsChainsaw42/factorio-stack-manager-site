@@ -92,7 +92,11 @@ Go by the code in a script. The message is for people, and follows FSM's languag
 | 403 | `FORBIDDEN` | the key isn't allowed to do that |
 | 404 | `NOT_FOUND` | there's no such server or route |
 | 409 | `CONFLICT`, or a more exact code | the request clashes with how things are now, such as a name that's taken |
+| 409 | `PORT_POOL_EXHAUSTED` | no game or RCON port is free in your ranges |
+| 409 | `DUPLICATE_SUBDOMAIN` | another server uses that subdomain |
 | 410 | `GONE` | the route was retired. The message says what to use |
 | 502 | `DOCKER_ERROR` | Docker can't be reached, or refused |
+| 502 | `CLOUDFLARE_ERROR` | Cloudflare refused a DNS change |
+| 502 | `RCON_ERROR` | the server's console didn't answer |
 
 [All API routes](/reference/api-routes/) lists what the web UI itself uses.

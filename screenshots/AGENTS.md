@@ -83,7 +83,7 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 
 | Picture | What it shows | Used on |
 | --- | --- | --- |
-| `dashboard` | Every server, grouped by template | features/server-dashboard |
+| `dashboard` | Every server, grouped by template | features/server-dashboard, and FSM's `README.md`, which loads `src/assets/dashboard.png` from this repo: don't move or rename it |
 | `server-card` | Friday Friends' card | features/server-dashboard, get-started/connect |
 | `new-server` | The three ways to start | features/creating-servers, get-started/first-server |
 | `test-passed` | A Quick start server that passed its test | features/creating-servers, get-started/first-server |

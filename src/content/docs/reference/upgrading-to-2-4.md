@@ -73,6 +73,8 @@ Network Type to **Host** and choose **Apply**. The web UI moves to port 34190, o
   after you upgrade.
 - Scheduled backups are gone, because autosaves already keep your world over time. Backups you have move
   to the **Saves** tab, and nothing deletes them.
+- If you had used **Load next**, that choice is cleared, and the server keeps the last world it played. To
+  switch worlds, use **Restore**.
 
 ### Settings that changed
 

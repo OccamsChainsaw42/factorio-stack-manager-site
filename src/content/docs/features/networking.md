@@ -41,6 +41,8 @@ Servers can show up in Factorio's **Browse LAN games** on your own network. Tick
 
 - FSM must be on the host's network. That's the default for Docker Compose and for new Unraid installs.
 - It starts working the next time the server starts.
+- FSM announces servers on your real network connections, not on Docker's, virtual machines' or VPN ones.
+- It only sends, on UDP port 34196. Factorio on the same machine can still use **Browse LAN games**.
 
 ## Console port
 
