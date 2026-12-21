@@ -13,8 +13,8 @@ sidebar:
 
 3. Give the server a name.
 
-4. Choose **Test server**. FSM starts it for a moment to check that it works. The first time, it also
-   downloads Factorio, which is about 400 MB.
+4. Choose **Test server**. FSM starts it for a moment to check that it works. On a new
+   install, this may wait for FSM to finish downloading Factorio, which is about 400 MB.
 
 5. When the test passes, choose **Create server**. It starts by itself.
 
