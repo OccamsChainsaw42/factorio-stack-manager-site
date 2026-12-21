@@ -3,9 +3,8 @@
 The website for [Factorio Stack Manager](https://github.com/BrennanWoodbury/factorio-stack-manager),
 at <https://factorio-stack-manager.com>. Built with [Starlight](https://starlight.astro.build).
 
-- `src/content/docs/`: the home page, install pages and guides.
-- `src/content/docs/reference/`: pulled from FSM's `main` branch by `scripts/pull-docs.mjs` on every
-  build and not kept here. Change those pages in the FSM repo.
+- `src/pages/index.astro`: the home page.
+- `src/content/docs/`: the install pages, guides and reference. This is the main home for FSM's user docs.
 
 ```bash
 npm install
@@ -14,4 +13,4 @@ npm test
 npm run build    # also fails on broken links
 ```
 
-A push to `main` publishes the site, and it's rebuilt daily to pick up FSM's doc changes.
+A push to `main` publishes the site.
