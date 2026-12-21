@@ -14,6 +14,8 @@ const OUTSIDE = new Set([
   'Re-pull image', 'Repository', 'Death world', 'Rail world', 'Ribbon world',
   // FSM's, but not in its strings file as written: a name set in code, and a time in words.
   'Admin', 'Restart in 5 minutes',
+  // Only in older versions, for people upgrading from them.
+  'Load next',
 ]);
 
 /** Bold names in a page, with "A → B" split into its parts. Bold text ending in . , ? or ! is prose. */
