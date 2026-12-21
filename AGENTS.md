@@ -61,6 +61,8 @@ The Features categories, and what belongs in each:
 - **Every page works at phone width,** with no sideways scrolling of the page itself.
 - **Use Starlight's own components** (cards, asides, tabs) before writing one.
 - **Take pictures of FSM on a 1920×1080 screen,** so nothing wraps, then crop to the part that matters.
+- **Take and update pictures with [`screenshots/AGENTS.md`](screenshots/AGENTS.md).** It lists how each one was
+  made, so an updated one looks the same. A new picture gets an entry there.
 - **Pictures show made-up data only.** Use `example.com` names and invented players. Never a real
   domain, public IP, token, password or email.
 - **No analytics, cookies or third-party requests.** Fonts and scripts are served from the site.
