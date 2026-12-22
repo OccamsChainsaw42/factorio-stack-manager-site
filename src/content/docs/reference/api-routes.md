@@ -84,7 +84,7 @@ A new server starts as a draft, with its ports already reserved. Drafts don't ex
 | POST | `/servers/:id/settings/reset` | go back to inheriting a setting |
 | GET/PUT | `/servers/:id/whitelist` · `/servers/:id/adminlist` | its whitelist and admin list |
 | GET/PUT | `/servers/:id/mapgen` | its map settings for a new world |
-| POST | `/servers/:id/mapgen/{import,export,baseline,preview}` | map exchange string to settings / settings to a string / sliders the mods define / a preview picture |
+| POST | `/servers/:id/mapgen/{import,export,baseline}` | map exchange string to settings / settings to a string / sliders the mods define |
 | GET | `/servers/:id/mods` | its mods (they come from its template) |
 | GET | `/servers/:id/mods/problems` | problems with its mods that would stop it starting, such as a missing dependency |
 | POST | `/servers/:id/rcon` | run an RCON command |
