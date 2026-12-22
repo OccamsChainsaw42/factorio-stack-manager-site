@@ -39,6 +39,8 @@ The **Config** tab holds a server's settings. The same page sets them for a temp
 A list on a template or server adds to the lists above it. You can also change a server's own lists on its
 [Players tab](/features/server-dashboard/#players-tab).
 
+![The ban list in Global Config: two players, each with a reason](../../../assets/ban-list.png)
+
 More about bans:
 
 - A template's bans apply when you publish it.

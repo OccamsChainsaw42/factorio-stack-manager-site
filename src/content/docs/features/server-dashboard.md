@@ -43,7 +43,11 @@ Each card shows:
 
 A server's **Players** tab lists everyone who has joined its world, and its admins, whitelisted and banned
 players. Icons show what each one is. Those online come first, then admins, then whitelisted players, with
-anyone banned at the bottom. Click a player to see more or do something:
+anyone banned at the bottom.
+
+![The Players tab: three players online, then an admin, whitelisted players, and two who are banned](../../../assets/players.png)
+
+Click a player to see more or do something:
 
 - **Kick** disconnects someone who is online. They can join again.
 - **Ban** keeps them out until you choose **Unban**.
@@ -53,6 +57,8 @@ anyone banned at the bottom. Click a player to see more or do something:
 
 FSM asks before each one, and a kick or ban needs a reason. **Add Player** makes someone an admin,
 whitelists or bans them by name, even if they haven't joined yet.
+
+![Add Player: a name, and a choice of Admin, Whitelist or Ban](../../../assets/add-player.png)
 
 - These apply to that server only. To cover every server, use
   [Global Config](/features/server-settings/#whitelist-admins-and-bans). Names from there or from a template show

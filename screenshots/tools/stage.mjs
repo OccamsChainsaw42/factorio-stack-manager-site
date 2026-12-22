@@ -8,6 +8,14 @@ const who={'Friday Friends':['mira','oskar_b','trainwreck'],'Family World':['dad
 const hours={'Friday Friends':17.4,'Solo':18.2,'Blueprint World':9.7,'Family World':22.5,'Modded Run':21.6};
 const disk={'Friday Friends':1.31e9,'Solo':4.1e8,'Blueprint World':9.6e7,'Family World':3.2e8,'Modded Run':2.05e9};
 const upH={'Friday Friends':14,'Blueprint World':126,'Family World':5.2,'Modded Run':29};
+// Who has joined, last online (hours ago; 0 is online now) and what they are, for the Players tab.
+const own={from:'server'},all={from:'global'};
+const joined=[
+ {name:'mira',h:0,admin:own,whitelisted:own},{name:'oskar_b',h:0,whitelisted:own},{name:'trainwreck',h:0,whitelisted:own},
+ {name:'fern',h:20,admin:all,whitelisted:own},{name:'beltweaver',h:3,whitelisted:own},{name:'coalminer_joe',h:51,whitelisted:own},
+ {name:'pixelpump',h:120,whitelisted:own},{name:'biterbait',h:75,banned:{reason:'Blew up the main bus',source:own,waiting:false}},
+ {name:'lootgoblin',joined:false,banned:{reason:'Griefing',source:all,waiting:false}},
+];
 const ago=h=>new Date(Date.now()-h*3600e3).toISOString();
 export async function stage(o={}){
  const s=await open({viewport:{width:1920,height:1080},...o});const {c,p}=s;p.setDefaultTimeout(9000);
@@ -16,9 +24,11 @@ export async function stage(o={}){
  const pack=(await raw('/modpacks')).modpacks.find(m=>m.name==='Big Mod Pack')?.id;
  const flags={dns:true,updates:true,account:true,mods:true,...o.flags};
  const on=(re,fn)=>c.route(re,async r=>{if(r.request().method()!=='GET')return r.continue();try{const res=await r.fetch();if(!/json/.test(res.headers()['content-type']||''))return r.fulfill({response:res});const d=JSON.parse(mask(await res.text()));fn(d,new URL(r.request().url()));await r.fulfill({response:res,json:d})}catch{await r.abort().catch(()=>{})}});
- await on(/\/api\/system\/status$/,d=>{if(flags.dns)d.dns={enabled:true,baseDomain:'example.com',hostRecord:'factorio-stack-manager.example.com'};d.ports.game.range=[34197,34297];d.lan={hostNetwork:true,addresses:['192.168.1.50']}});
- await on(/\/api\/servers(\/[0-9a-f]{8})?(\?.*)?$/,d=>{for(const x of d.servers??[d.server??d]){const n=x?.name;if(!sub[n])continue;if(flags.dns){x.subdomain=sub[n];x.connectHost=sub[n]+'.example.com'}x.gamePort=34197+Object.keys(sub).indexOf(n);x.playTime={seconds:hours[n]*3600,at:ago(.05)};x.diskBytes=disk[n];x.hasFactorioCredentials=true;if(n==='Friday Friends')x.hasPassword=true;if(n==='Family World')x.whitelistCount=4}});
+ await on(/\/api\/system\/status$/,d=>{if(flags.dns)d.dns={enabled:true,baseDomain:'example.com',hostRecord:'factorio-stack-manager.example.com'};d.ports.game.range=[34197,34297];if(flags.updates)d.templatesWaiting=1;d.lan={hostNetwork:true,addresses:['192.168.1.50']}});
+ await on(/\/api\/servers(\/[0-9a-f]{8})?(\?.*)?$/,d=>{for(const x of d.servers??[d.server??d]){const n=x?.name;if(!sub[n])continue;if(flags.dns){x.subdomain=sub[n];x.connectHost=sub[n]+'.example.com'}x.gamePort=34197+Object.keys(sub).indexOf(n);x.playTime={seconds:hours[n]*3600,at:ago(.05)};x.diskBytes=disk[n];x.hasFactorioCredentials=true;if(n==='Friday Friends')x.hasPassword=true;if(n==='Friday Friends')x.whitelistCount=joined.filter(j=>j.whitelisted).length;if(n==='Solo')x.playersJoined=1;if(n==='Family World')x.whitelistCount=4}});
  await on(/\/api\/servers\/[0-9a-f]{8}\/status$/,(d,u)=>{const n=name(d.id);if(d.running&&who[n]!==undefined){d.players={count:who[n].length,names:who[n]};delete d.playersError;d.startedAt=ago(upH[n])}});
+ await on(/\/api\/servers\/[0-9a-f]{8}\/players$/,(d,u)=>{if(name(u.pathname.split('/')[3])!=='Friday Friends')return;Object.assign(d,{running:true,at:ago(0),error:null,whitelistCount:joined.filter(j=>j.whitelisted).length,hasPassword:true,
+   players:joined.map(({name,h,joined=true,admin=null,whitelisted=null,banned=null})=>({name,joined,online:h===0,lastOnline:h===undefined?null:ago(h),admin,whitelisted,banned})).sort((a,b)=>a.name.localeCompare(b.name))})});
  const fakeMods=MODS.map(m=>({name:m.name,enabled:true,version:null}));const ups=MODS.filter(m=>m.to).map(m=>({name:m.name,from:m.from,to:m.to}));
  const doPack=x=>{if(!flags.mods||x.id!==pack&&x.draftOf!==pack)return;x.modCount=MODS.length;if(flags.updates&&x.id===pack)x.modUpdates={checkedAt:ago(.2),updates:ups}};
  await on(/\/api\/modpacks(\?.*)?$/,d=>d.modpacks.forEach(doPack));
