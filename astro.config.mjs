@@ -13,6 +13,17 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/BrennanWoodbury/factorio-stack-manager' },
       ],
+      // Counts visits, without cookies: Cloudflare Web Analytics. The token only names the site, so it isn't a secret.
+      head: [
+        {
+          tag: 'script',
+          attrs: {
+            type: 'module',
+            src: 'https://static.cloudflareinsights.com/beacon.min.js',
+            'data-cf-beacon': '{"token": "3829c946a144438783924872fddbc1a0"}',
+          },
+        },
+      ],
       customCss: ['@fontsource/barlow-semi-condensed/600.css', './src/styles/site.css'],
       components: {
         SiteTitle: './src/components/SiteTitle.astro',

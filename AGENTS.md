@@ -88,7 +88,8 @@ The Features categories, and what belongs in each:
   made, so an updated one looks the same. A new picture gets an entry there.
 - **Pictures show made-up data only.** Use `example.com` names and invented players. Never a real
   domain, public IP, token, password or email.
-- **No analytics, cookies or third-party requests.** Fonts and scripts are served from the site.
+- **No cookies, and one third-party script:** Cloudflare Web Analytics, set in `astro.config.mjs`, which counts
+  visits. Don't add any other analytics or third-party requests. Fonts and other scripts are served from the site.
 
 ## Working together
 
