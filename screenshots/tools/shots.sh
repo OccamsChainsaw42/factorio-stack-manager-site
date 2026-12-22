@@ -2,6 +2,7 @@
 # A throwaway FSM to photograph, and the pictures of it. See ../AGENTS.md.
 #   ./shots.sh start [version]   start it (the latest release unless you give one) and fill it with example servers
 #   ./shots.sh take [name…]      take every picture, or only these, into out/
+#   ./shots.sh link-preview      draw public/link-preview.png again; no FSM needed
 #   ./shots.sh stop              delete its servers, its container and its data
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +24,10 @@ case "${1:-}" in
     until curl -sf -o /dev/null http://127.0.0.1:$port/; do sleep 1; done
     run node seed.mjs ;;
   take) shift; mkdir -p out; run node pictures.mjs "$@" ;;
+  link-preview)
+    [ -d node_modules/playwright ] || docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/w -w /w "$pw" npm install --no-save --no-package-lock playwright@1.49.0
+    docker run --rm --network none -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$(cd ../.. && pwd)":/site -w /site/screenshots/tools "$pw" node link-preview.mjs ;;
   stop) run node stop.mjs; docker rm -f $name > /dev/null
     docker run --rm -v "$data":/d "$pw" sh -c 'rm -rf /d/data /d/env'; echo "Stopped and deleted." ;;
-  *) sed -n '2,5p' "$0"; exit 1 ;;
+  *) sed -n '2,6p' "$0"; exit 1 ;;
 esac

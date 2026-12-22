@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The picture people see when a link to the site is posted, drawn by link-preview.mjs. See ../AGENTS.md. -->
+<html lang="en" data-theme="dark">
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/barlow-semi-condensed/600.css" />
+<link rel="stylesheet" href="../../src/styles/site.css" />
+<style>
+  body {
+    box-sizing: border-box; width: 1200px; height: 630px; margin: 0; padding: 46px 56px 0; overflow: hidden;
+    background: var(--sl-color-black); color: var(--sl-color-white); font: 600 47px/1.15 'Barlow Semi Condensed';
+    border-top: 10px solid var(--sl-color-accent-high);
+  }
+  header { display: flex; align-items: center; gap: 26px; }
+  header img { width: 112px; }
+  h1 { margin: 0; font-size: 98px; line-height: 1; letter-spacing: -0.01em; color: var(--sl-color-accent-high); white-space: nowrap; }
+  p { margin: 22px 0 32px; white-space: nowrap; }
+  /* Larger than it fits, so its text can be read: the right and bottom run off the edge. */
+  .dashboard { width: 1750px; border: 2px solid var(--sl-color-gray-4); border-radius: 14px; }
+</style>
+<body>
+  <header><img src="../../public/favicon.svg" alt="" /><h1>Factorio Stack Manager</h1></header>
+  <p>Run all your Factorio servers from your browser</p>
+  <img class="dashboard" src="../../src/assets/dashboard.png" alt="" />
+</body>
+</html>

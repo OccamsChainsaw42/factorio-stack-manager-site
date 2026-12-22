@@ -26,6 +26,13 @@ need the example world to have some history. The others work a minute after the 
 Use the released version the site describes, never a development build. Never point the tools at a real FSM:
 they create and delete servers and templates.
 
+### The link preview
+
+`public/link-preview.png` is the picture Discord and others show under a link to the site. It uses
+`src/assets/dashboard.png`, so draw it again when that changes: `./shots.sh link-preview`, after `npm ci`. It needs
+no FSM. Its words and layout are in `tools/link-preview.html`. Discord shows it about 400 pixels wide, so keep the
+words few and large.
+
 ## When FSM's screens changed
 
 Each picture has an entry in [`tools/pictures.mjs`](tools/pictures.mjs), named after its file. It says which
@@ -116,5 +123,6 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | `notification-history` | Five example notifications | features/managing-fsm |
 | `fsm-logs` | FSM's log settings and live log | features/managing-fsm |
 | `schedules` | The Schedules part of Advanced | features/managing-fsm |
+| `public/link-preview.png` | The logo, name, a tagline and the top of `dashboard` | every page's link preview, set in `astro.config.mjs` |
 | `home/console` | a part cut from `console` | the home page, which also uses `dashboard`, `mod-queued` and `saves` |
 | `home/<planet>` | map previews: Space Age's come from `custom-world`, the others from `modded-planets/` | the home page |
