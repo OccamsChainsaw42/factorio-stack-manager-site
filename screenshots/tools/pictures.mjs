@@ -48,6 +48,11 @@ const PICTURES = {
     await crop(n, p.locator('header').first(), low, 20);
   },
   'server-card': async (n) => { await go('/servers'); await crop(n, p.locator('.server-card', { hasText: 'Friday Friends' }).last(), undefined, 5); },
+  players: async (n) => { await go(`/servers/${A}?tab=players`); await slim(1000); await crop(n, p.getByRole('region', { name: /^Players/ }), undefined, 6); },
+  'add-player': async (n) => {
+    await go(`/servers/${A}?tab=players`); await btn('Add Player').click(); await dlg().getByLabel('Factorio username').fill('lava_lamp');
+    await dlg().getByRole('radio', { name: /^Whitelist/ }).click(); await p.waitForTimeout(400); await crop(n, dlg(), undefined, 0);
+  },
 
   // Creating servers
   'new-server': async (n) => { await go('/servers/new'); await slim(1100); await crop(n, p.locator('.panel').first(), undefined, 6); },
@@ -123,7 +128,7 @@ const PICTURES = {
   },
   'bookmarked-mods': async (n) => {
     const d = (await raw('/modpacks')).modpacks.find((m) => /^Bookmarked Mods/.test(m.name)).id;
-    await answer(/\/api\/modpacks\/[^/]+\/bookmarks$/, () => ({ check: { checkedAt: new Date(Date.now() - 12 * 60e3).toISOString(), bookmarks: 14, skipped: [], unchecked: [], error: null, draft: null } }));
+    await answer(/\/api\/modpacks\/[^/]+\/bookmarks$/, () => ({ check: { checkedAt: new Date(Date.now() - 12 * 60e3).toISOString(), bookmarks: 14, skipped: [], unchecked: [], error: null, changes: null } }));
     await go('/modpacks/' + d); await slim(1100); await crop(n, panel('Check bookmarks now'), undefined, 6);
   },
   'built-in-mods': async (n) => { await go('/modpacks/new'); await tab('Mods'); await tab(/^Built-in Mods/); await slim(1000); await crop(n, p.locator('.panel', { hasText: 'Elevated Rails' }).first(), undefined, 6); },
@@ -157,6 +162,11 @@ const PICTURES = {
 
   // Server settings
   'config-players': async (n) => { await go(`/servers/${F}?tab=config`); await slim(1100); await rows(n, text('Players').last(), text('Gameplay').last()); },
+  'ban-list': async (n) => {
+    await answer(/\/api\/global\/banlist$/, () => ({ banlist: [{ name: 'lootgoblin', reason: 'Griefing' }, { name: 'spamlord', reason: 'Advertising in chat' }] }));
+    await go('/config'); await slim(1100);
+    await rows(n, text('Ban list').last(), text('Restarts').last());
+  },
 
   // Networking
   'dns-domain': async (n) => {

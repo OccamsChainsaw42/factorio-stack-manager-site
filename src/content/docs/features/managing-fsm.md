@@ -67,7 +67,7 @@ much space it would free, and does it right away.
 
 - Servers keep running while FSM updates.
 - FSM copies its database before an upgrade changes it, and keeps the newest five copies.
-- FSM tells you when a new version is out. It doesn't install it.
+- FSM tells you when a new version is out, with a notice on the dashboard. It doesn't install it.
 
 Steps: [Upgrading and rolling back](/reference/upgrading/).
 

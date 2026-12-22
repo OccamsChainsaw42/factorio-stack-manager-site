@@ -33,15 +33,15 @@ The Features categories, and what belongs in each:
 
 | Page | Sections |
 | --- | --- |
-| Server Dashboard | many servers, grouping by template, status and players, start, stop and restart |
+| Server Dashboard | many servers, grouping by template, status and players, the Players tab, start, stop and restart |
 | Creating servers | Quick start, Bring a save, Custom, testing first, unfinished drafts |
 | Maps and world generation | map previews, modded planets, sliders, World Gen Presets, map exchange strings |
 | Server Templates | built-in and your own, drafts, testing, publishing, history, import and export |
-| Mods | Mod Portal, custom mods, a template from a save, Bookmarked Mods, built-in mods, mod updates |
+| Mods | Mod Portal, custom mods, a template from a save, Bookmarked Mods, built-in mods, mod updates, automated updates |
 | Updates and restarts | Factorio versions, the mod check, auto-restart switches, the countdown, Factorio images |
 | Saves and timelines | autosaves, pinning, Save now, restore and undo, branches, import and export |
 | Console, logs and history | commands, container logs, who did what on a server |
-| Server settings | global, template and server levels, whitelist and admins, password, JSON |
+| Server settings | global, template and server levels, whitelist, admins and bans, password, JSON |
 | Networking | Cloudflare DNS, public IP, LAN discovery, port ranges |
 | Managing FSM | API keys, notifications, FSM's logs, Factorio.com account, language and dates, schedules, images, database copies |
 

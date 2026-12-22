@@ -57,7 +57,7 @@ the table below.
 
 | Server | What it is |
 | --- | --- |
-| Friday Friends | the main one: 3 players (mira, oskar_b, trainwreck), a password, a restored world with two branches |
+| Friday Friends | the main one: 3 players (mira, oskar_b, trainwreck), a password, a whitelist, a restored world with two branches |
 | Solo | stopped |
 | Blueprint World | running, nobody online |
 | Family World | Base Game, 2 players (dad, june), a whitelist |
@@ -84,6 +84,8 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | Picture | What it shows | Used on |
 | --- | --- | --- |
 | `dashboard` | Every server, grouped by template | features/server-dashboard, and FSM's `README.md`, which loads `src/assets/dashboard.png` from this repo: don't move or rename it |
+| `players` | Friday Friends' Players tab. The players are example data in `stage.mjs` | features/server-dashboard |
+| `add-player` | The Add Player dialog | features/server-dashboard |
 | `server-card` | Friday Friends' card | features/server-dashboard, get-started/connect |
 | `new-server` | The three ways to start | features/creating-servers, get-started/first-server |
 | `test-passed` | A Quick start server that passed its test | features/creating-servers, get-started/first-server |
@@ -107,6 +109,7 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | `add-timeline` | The three ways to add a world | features/saves |
 | `console` | Four commands and the live log | features/console-and-history, guides/console |
 | `server-history` | Friday Friends' History tab | features/console-and-history |
+| `ban-list` | The ban list in Global Config, with example bans | features/server-settings |
 | `config-players` | The Players part of Family World's Config tab | features/server-settings |
 | `dns-domain` | The DNS records preview for example.com | features/networking, get-started/connect |
 | `api-keys` | Two example keys | features/managing-fsm |
