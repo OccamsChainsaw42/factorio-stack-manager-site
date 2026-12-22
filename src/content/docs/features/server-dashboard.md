@@ -41,8 +41,9 @@ Each card shows:
 
 ## Players tab
 
-A server's **Players** tab lists everyone who has joined its world, with those online first. Below that are its
-admins, whitelist and bans. Click a player to see more or do something:
+A server's **Players** tab lists everyone who has joined its world, and its admins, whitelisted and banned
+players. Icons show what each one is. Those online come first, then admins, then whitelisted players, with
+anyone banned at the bottom. Click a player to see more or do something:
 
 - **Kick** disconnects someone who is online. They can join again.
 - **Ban** keeps them out until you choose **Unban**.
@@ -50,16 +51,16 @@ admins, whitelist and bans. Click a player to see more or do something:
 - **Whitelist** adds them to the players who can join. The first name on an empty whitelist turns it on, so
   only listed players can join from then on.
 
-FSM asks before each one, and a kick or ban needs a reason. **Add Player** does the same for someone who hasn't
-joined yet.
+FSM asks before each one, and a kick or ban needs a reason. **Add Player** makes someone an admin,
+whitelists or bans them by name, even if they haven't joined yet.
 
 - These apply to that server only. To cover every server, use
   [Global Config](/features/server-settings/#whitelist-admins-and-bans). Names from there or from a template show
-  in the lists, but can't be removed here.
+  here too, but can't be removed here.
 - On a running server, changes apply at once. On a stopped one, they apply when it next starts. Kick needs the
   server running.
 - **Last online** is approximate. FSM looks every 10 minutes, and while the tab is open.
-- The player list is part of the save. Going back to an earlier save drops anyone who joined after it.
+- Who has joined is part of the save. Going back to an earlier save drops anyone who joined after it.
 
 ## Start, stop and restart
 
