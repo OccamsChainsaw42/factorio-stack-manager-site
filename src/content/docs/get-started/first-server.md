@@ -38,7 +38,8 @@ Open the server and go to its **Config** tab.
 - **Player whitelist:** only the players on it can join. If it's empty, anyone can.
 - **Server admins:** they can use admin commands in the game.
 
-Without a password or a whitelist, anyone who has the address can join.
+Without a password or a whitelist, anyone who has the address can join. To kick or ban someone, use the
+server's [Players tab](/features/server-dashboard/#players-tab).
 
 ## Choose your own world
 

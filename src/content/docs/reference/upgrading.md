@@ -38,6 +38,11 @@ Those versions need FSM on a bridge network. With Docker Compose, use the `docke
 version, which has the tag on its `image:` line. On Unraid, set Network Type to **Bridge**.
 :::
 
+:::note[Going back to 2.4.1 or older]
+Those versions don't manage bans. Bans from Global Config or a template stay in each server's own ban list. To
+lift one, use `/unban` in that server's console.
+:::
+
 ## If FSM won't start after rolling back
 
 Some upgrades change the database in a way older versions can't read. FSM then refuses to start, and its

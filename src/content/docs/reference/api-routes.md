@@ -118,6 +118,7 @@ Older routes kept for scripts:
 
 | Method | Path | |
 | --- | --- | --- |
+| POST | `/servers/:id/mapgen/preview` | answers `410`: use `/modpacks/:id/preview` |
 | POST | `/servers/:id/saves/:name/restore` · `/history/:serial/restore` | still work, and restore the new way; `reason` becomes the new branch's note |
 | DELETE | `/servers/:id/history/:serial/holds/:runId` · `/history/runs/:runId/holds` | answer `410`: delete the branch instead |
 | POST | `/servers/:id/backups` | Save now, as `/saves/capture`; `{ saveName? }` names the save (default `saved-<time>`) |

@@ -21,6 +21,9 @@ Type a command and choose **Send**. A few useful ones:
 | `/promote <player>` | Makes a player an admin |
 | `/help` | Lists every command |
 
+To kick, ban or make someone an admin without typing commands, use the server's
+[Players tab](/features/server-dashboard/#players-tab).
+
 Text without a `/` goes to the in-game chat. Press the up arrow to bring back earlier commands.
 
 :::caution

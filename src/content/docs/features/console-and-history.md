@@ -14,6 +14,7 @@ Run Factorio commands from your browser, and see the answers.
 - Text without a `/` goes to the in-game chat.
 - Press the up arrow to bring back earlier commands.
 - The server must be running.
+- To kick or ban someone without a command, use the [Players tab](/features/server-dashboard/#players-tab).
 
 Useful commands are in the [Console and logs](/guides/console/) guide.
 

@@ -45,6 +45,11 @@ probably hasn't updated yet.
 Factorio can't open a world saved in a newer version. If you move a template back a version, FSM starts
 each server from its newest save that still opens, and keeps the newer world.
 
+## Mod updates
+
+Mod updates wait for you to publish them. To have FSM test and publish them by itself, turn on
+[Allow automated updates](/features/mods/#automated-updates) for the template.
+
 ## Updating FSM
 
 Your servers keep running while FSM updates. The steps are on the [Docker Compose](/get-started/docker-compose/#update)
