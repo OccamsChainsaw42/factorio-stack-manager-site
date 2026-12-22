@@ -58,6 +58,8 @@ Mod updates are tried out before they reach your servers:
 
 Until that last step, your servers keep the versions they have.
 
+To have FSM do this for you, turn on [Allow automated updates](/features/mods/#automated-updates).
+
 Players need the same mods as the server. When they join, Factorio offers to download the ones from
 the Mod Portal.
 

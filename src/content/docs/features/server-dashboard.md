@@ -31,12 +31,35 @@ Each card shows:
 
 - Its status: running, stopped, or crash looping, which means it keeps stopping and starting again.
 - Its address and port, with a button to copy the address for your friends.
-- Players online, with their names on the server's own page.
+- Players online, or how many have joined when it's stopped. Click the number to open the
+  [Players tab](#players-tab).
 - Up time, and how long the world has been played.
 - The disk space its world, saves and autosaves use.
 - The timeline it's playing, from the [Saves tab](/features/saves/).
 - Who can join: whether it's public, needs a password or has a whitelist. An open door icon means it isn't
   whitelisted: anyone with the address, and the password if there is one, can join.
+
+## Players tab
+
+A server's **Players** tab lists everyone who has joined its world, with those online first. Below that are its
+admins, whitelist and bans. Click a player to see more or do something:
+
+- **Kick** disconnects someone who is online. They can join again.
+- **Ban** keeps them out until you choose **Unban**.
+- **Make Admin** lets them use admin commands in the game.
+- **Whitelist** adds them to the players who can join. The first name on an empty whitelist turns it on, so
+  only listed players can join from then on.
+
+FSM asks before each one, and a kick or ban needs a reason. **Add Player** does the same for someone who hasn't
+joined yet.
+
+- These apply to that server only. To cover every server, use
+  [Global Config](/features/server-settings/#whitelist-admins-and-bans). Names from there or from a template show
+  in the lists, but can't be removed here.
+- On a running server, changes apply at once. On a stopped one, they apply when it next starts. Kick needs the
+  server running.
+- **Last online** is approximate. FSM looks every 10 minutes, and while the tab is open.
+- The player list is part of the save. Going back to an earlier save drops anyone who joined after it.
 
 ## Start, stop and restart
 
@@ -48,7 +71,8 @@ Each card shows:
 ## The top bar
 
 The top bar shows whether Docker is working, your public IP, and how many servers are running, stopped or
-crash looping. It also says when a new FSM version is out.
+crash looping. It also says when a new FSM version is out, and so does a notice on the dashboard until you
+choose **Got it**.
 
 If FSM is running a short-lived container for a test or a map preview, a flag shows it, and you can stop it
 there.

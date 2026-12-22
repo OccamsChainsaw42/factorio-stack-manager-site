@@ -19,6 +19,7 @@ The **Config** tab holds a server's settings. The same page sets them for a temp
 - Settings in grey come from a level above. After you change one, a button beside it goes back to that value.
 - Changes apply the next time the server starts. FSM can
   [restart it for you](/features/updates-and-restarts/#automatic-restarts).
+- Bans apply at once, and so do changes to a server's own whitelist and admins.
 
 ## Players
 
@@ -27,12 +28,24 @@ The **Config** tab holds a server's settings. The same page sets them for a temp
 - **Require factorio.com verification:** players must be signed in to a Factorio.com account.
 - **AFK autokick:** removes players who haven't done anything for a number of minutes.
 
-## Whitelist and admins
+<span id="whitelist-and-admins"></span>
+
+## Whitelist, admins and bans
 
 - **Player whitelist:** only these players can join. If it's empty, anyone can.
 - **Server admins:** these players can use admin commands in the game.
+- **Ban list:** these players can't join, and anyone who is online is disconnected. Each ban needs a reason.
 
-A list on a template or server adds to the lists above it.
+A list on a template or server adds to the lists above it. You can also change a server's own lists on its
+[Players tab](/features/server-dashboard/#players-tab).
+
+More about bans:
+
+- A template's bans apply when you publish it.
+- Lifting a ban in Global Config or a template keeps any ban made on the server itself.
+- Bans made in the game are kept, as the server's own. Using `/unban` in the game on a ban from Global Config or a
+  template doesn't last: FSM adds it again within about 10 minutes.
+- A banned player stays on the whitelist and the admin list, for when you lift the ban.
 
 ## Visibility
 

@@ -8,6 +8,8 @@ the template once, and every server that uses it gets the change.
 
 ![The Server Templates page, with the built-in templates](../../../assets/templates.png)
 
+The number on the **Server Templates** button counts templates with a draft or updates waiting for you.
+
 Steps: [Mods and templates](/guides/mods/).
 
 ## Built-in templates
@@ -64,5 +66,5 @@ The **History** tab lists each published version, its note, updates FSM made, an
 **Export** saves a template as a file. **Import** adds it to another FSM.
 
 - The file has the list of mods, not the mods themselves. FSM downloads them again.
-- It leaves out player lists and the game password.
+- It leaves out the whitelist, admins, bans and the game password.
 - [Custom mods](/features/mods/#custom-mods) have to be uploaded again.

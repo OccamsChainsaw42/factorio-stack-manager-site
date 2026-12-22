@@ -26,6 +26,8 @@ Before a template moves to a new Factorio version, FSM checks that its mods load
 - If they don't, the update waits, and the template says which mods are the problem.
 - FSM looks for new Factorio versions every 30 minutes.
 
+Mods can [update by themselves](/features/mods/#automated-updates) too, after the same check.
+
 ## Going back to an older version
 
 Factorio can't open a world saved in a newer version. If a template goes back a version:

@@ -55,7 +55,8 @@ A built-in template with the mods you bookmarked on the Mod Portal, and the mods
 
 ![The Bookmarked Mods template, with the time of its last check](../../../assets/bookmarked-mods.png)
 
-- When your bookmarks change, FSM puts the change in a draft for you to test and publish.
+- When your bookmarks change, the template says which mods to add and remove. **Make an update draft** puts the
+  changes in a draft for you to test and publish.
 - FSM checks once an hour. **Check bookmarks now** checks right away.
 - To choose the mods yourself, clone the template.
 
@@ -76,6 +77,28 @@ FSM checks for new versions of your mods every 30 minutes. Servers don't get the
 
 - **Make an update draft** puts the new versions in a draft, where you [test](/features/server-templates/#testing)
   and publish them.
+- If a draft is already open, **Add to the draft** adds the updates it doesn't have yet.
 - **Check for mod updates** checks right away, and lets you choose which ones to take.
 - **Ignore mod updates** turns this off for a template. On Bookmarked Mods, it also stops the bookmark
   checks.
+
+## Automated updates
+
+**Allow automated updates** lets FSM publish a template's mod updates by itself. It's off by default. Turn it on
+in a draft, on the **General** tab, and publish.
+
+- FSM puts the new versions in a draft, checks that Factorio loads them in a temporary container, and publishes
+  them if it does.
+- On Bookmarked Mods, it also adds mods you newly bookmark, with the mods they need. It never removes a mod by
+  itself.
+- If the mods don't load, nothing is published, and the template shows why. FSM tries again when there's
+  something newer.
+- It leaves a template alone while a draft of it is open.
+- Mods that are turned off aren't updated by themselves.
+
+:::caution
+The check shows that the mods load, not that they suit your world.
+:::
+
+This is only about mods. New Factorio versions follow the template's
+[Factorio version](/features/updates-and-restarts/#factorio-versions) setting.

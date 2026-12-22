@@ -17,7 +17,7 @@ Type a command and choose **Send**. A few useful ones:
 | --- | --- |
 | `/players online` | Lists who's playing |
 | `/kick <player> <reason>` | Removes a player, who can join again |
-| `/ban <player> <reason>` | Removes a player for good |
+| `/ban <player> <reason>` | Removes a player until you unban them |
 | `/promote <player>` | Makes a player an admin |
 | `/help` | Lists every command |
 

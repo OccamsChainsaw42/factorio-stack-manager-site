@@ -30,7 +30,8 @@ What happened to a server, and who did it.
 
 ![A server's history: saves, a restore, a settings change and a start, each with who did it](../../../assets/server-history.png)
 
-- It covers starts, stops, updates, settings, mods, template changes, saves and restores.
+- It covers starts, stops, updates, settings, mods, template changes, saves, restores, and players who were
+  kicked, banned, whitelisted or made admins.
 - The last column says who did it: you (**Admin**), an [API key](/features/managing-fsm/#api-keys) by name,
   or FSM.
 - You can show one kind of entry at a time.

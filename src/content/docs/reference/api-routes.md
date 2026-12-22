@@ -38,6 +38,7 @@ Paths start with `/api`, on FSM's web port. SSE marks a live stream (server-sent
 | GET/PUT | `/global/defaults` | the default Server Template for new servers, and the max players and Auto-restart switches every server inherits |
 | GET/PUT/PATCH | `/global/advanced-settings` | Global Config's game settings (`server-settings.json` fields every server starts from): read, replace, or change some fields |
 | GET/PUT | `/global/whitelist` · `/global/adminlist` | Global Config's whitelist and admin list |
+| GET/PUT | `/global/banlist` | Global Config's bans, each `{ name, reason }`; a change answers with `waiting`, the running servers that don't have it yet |
 | GET/PUT | `/global/advanced` | FSM Settings → Advanced: schedules, timings, limits, the Factorio image repository and the usage statistics switch |
 | GET/PUT | `/global/display` | how dates and times show: `{ clock: auto\|12\|24, date: auto\|iso\|dmy\|mdy\|long, relative }` |
 | GET/PUT | `/global/factorio` | the Factorio.com account |
@@ -83,6 +84,9 @@ A new server starts as a draft, with its ports already reserved. Drafts don't ex
 | GET/PUT/PATCH | `/servers/:id/settings` | game settings with what they inherit / replace its own / change some fields |
 | POST | `/servers/:id/settings/reset` | go back to inheriting a setting |
 | GET/PUT | `/servers/:id/whitelist` · `/servers/:id/adminlist` | its whitelist and admin list |
+| GET/PUT | `/servers/:id/banlist` | its own bans, and the ones it inherits |
+| GET | `/servers/:id/players` | everyone who has joined its world, with who is online, and its admins, whitelist and bans |
+| POST | `/servers/:id/players/kick` · `/ban` · `/unban` | `{ name, reason }`: kick or ban someone / `{ name }`: lift a ban |
 | GET/PUT | `/servers/:id/mapgen` | its map settings for a new world |
 | POST | `/servers/:id/mapgen/{import,export,baseline}` | map exchange string to settings / settings to a string / sliders the mods define |
 | GET | `/servers/:id/mods` | its mods (they come from its template) |
@@ -137,7 +141,7 @@ The API calls templates `modpacks`.
 | GET/POST | `/modpacks` | list templates / make one |
 | POST | `/modpacks/import` · `/modpacks/from-server` | import a template's JSON / make one from a server |
 | GET/PATCH/DELETE | `/modpacks/:id` | details / change / delete |
-| GET | `/modpacks/:id/export` | the template as JSON (without player lists or the game password) |
+| GET | `/modpacks/:id/export` | the template as JSON (without the whitelist, admins, bans or the game password) |
 | GET/PUT | `/modpacks/:id/config` | the settings its servers inherit |
 | PUT | `/modpacks/:id/mods` | its mod list |
 | POST | `/modpacks/:id/mods/upload` | upload a mod `.zip` |
@@ -154,7 +158,7 @@ The API calls templates `modpacks`.
 | POST | `/modpacks/:id/{reset,clone}` | reset a built-in template / clone one |
 | GET | `/modpacks/:id/history` | published versions |
 | GET | `/modpacks/:id/mod-updates` | newer releases of its mods |
-| POST | `/modpacks/:id/mod-updates/draft` | a draft with those updates |
+| POST | `/modpacks/:id/mod-updates/draft` | a draft with the mod updates and changed bookmarks the template shows; `{ addToOpenDraft: true }` adds them to an open one |
 | GET | `/modpacks/:id/bookmarks` · POST `/modpacks/:id/bookmarks/check` | Bookmarked Mods: the last check / check now |
 | POST | `/modpacks/:id/apply` · `/modpacks/:id/apply-all` | put a server on the template / bring all its servers up to date |
 | GET | `/modpacks/:id/worldgen` | the planets and map sliders its mods define |
