@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import linksValidator from 'starlight-links-validator';
+
+// FSM's copper, from the site's palette.
+const copper = /--sl-color-accent-high: (#\w+)/.exec(readFileSync(new URL('./src/styles/site.css', import.meta.url), 'utf8'))[1];
 
 export default defineConfig({
   site: 'https://factorio-stack-manager.com',
@@ -13,8 +17,14 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/BrennanWoodbury/factorio-stack-manager' },
       ],
-      // Counts visits, without cookies: Cloudflare Web Analytics. The token only names the site, so it isn't a secret.
       head: [
+        // The picture under a link posted on Discord and elsewhere, and the color of the bar beside it.
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://factorio-stack-manager.com/link-preview.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: "Factorio Stack Manager's dashboard, with several servers running" } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: copper } },
+        // Counts visits, without cookies: Cloudflare Web Analytics. The token only names the site, so it isn't a secret.
         {
           tag: 'script',
           attrs: {

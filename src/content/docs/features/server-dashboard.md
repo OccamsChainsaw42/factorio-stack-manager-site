@@ -31,8 +31,7 @@ Each card shows:
 
 - Its status: running, stopped, or crash looping, which means it keeps stopping and starting again.
 - Its address and port, with a button to copy the address for your friends.
-- Players online, or how many have joined when it's stopped. Click the number to open the
-  [Players tab](#players-tab).
+- Players online, while it's running. Click the number to open the [Players tab](#players-tab).
 - Up time, and how long the world has been played.
 - The disk space its world, saves and autosaves use.
 - The timeline it's playing, from the [Saves tab](/features/saves/).
