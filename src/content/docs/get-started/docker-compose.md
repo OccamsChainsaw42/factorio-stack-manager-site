@@ -7,6 +7,24 @@ sidebar:
 
 You need a Linux machine with Docker, the Compose plugin and Git.
 
+## Before you start
+
+Check that you have all three:
+
+```bash
+docker --version
+docker compose version
+git --version
+```
+
+- **No Docker:** follow [Docker's install guide](https://docs.docker.com/engine/install/) for your system. It
+  includes Compose.
+- **Docker, but no Compose:** if Docker came from Ubuntu's own packages, run `sudo apt install docker-compose-v2`.
+  Otherwise, see [Docker's Compose guide](https://docs.docker.com/compose/install/linux/).
+- **No Git:** on Ubuntu or Debian, run `sudo apt install git`.
+- **"Permission denied" from Docker:** put `sudo` before the `docker` commands, or
+  [let your user run Docker](https://docs.docker.com/engine/install/linux-postinstall/).
+
 ## Install
 
 1. Get the files:
