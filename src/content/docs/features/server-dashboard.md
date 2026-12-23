@@ -63,7 +63,8 @@ whitelists or bans them by name, even if they haven't joined yet.
 
 - These apply to that server only. To cover every server, use
   [Global Config](/features/server-settings/#whitelist-admins-and-bans). Names from there or from a template show
-  here too, but can't be removed here.
+  here too, but can't be removed here. A server can
+  [leave them out](/features/server-settings/#leave-out-the-lists-above).
 - On a running server, changes apply at once. On a stopped one, they apply when it next starts. Kick needs the
   server running.
 - **Last online** is approximate. FSM looks every 10 minutes, and while the tab is open.
