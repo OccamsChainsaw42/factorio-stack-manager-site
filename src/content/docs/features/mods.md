@@ -49,6 +49,8 @@ the mods give, before any server has started.
 - Before a server first starts with changed settings, FSM keeps a copy of its world on the **Saves** tab. Changing
   a setting can remove things from a world.
 - Settings of a mod you take out are kept under **Not Used**, in case you add it again.
+- If the mods can't load, the page says why. When a mod needs others that are missing, **Add missing mods** adds and
+  downloads them.
 - If a template already has its own `mod-settings.dat`, the page shows the values in it.
 
 Only startup settings are here. Change a mod's other settings in the game.

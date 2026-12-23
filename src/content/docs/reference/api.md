@@ -83,7 +83,8 @@ An error comes back as JSON:
 { "error": { "code": "NOT_FOUND", "message": "…" } }
 ```
 
-Go by the code in a script. The message is for people, and follows FSM's language.
+Go by the code in a script. The message is for people, and follows FSM's language. Some errors add `details`: when a
+template's mod settings can't be read because mods are missing, `details.missingMods` lists their names.
 
 | Status | Code | When |
 | --- | --- | --- |
