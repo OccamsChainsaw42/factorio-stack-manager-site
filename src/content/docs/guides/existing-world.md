@@ -18,7 +18,7 @@ download mods.
    ![What FSM found in the save: its Factorio version and 9 mods](../../../assets/bring-a-save-world.png)
 
 3. Name the new Server Template that will hold those mods, then choose **Make the template and get its
-   mods**. FSM lists any it can't find.
+   mods**. FSM lists any it can't find. The template also gets the mods' startup settings from the save.
 4. Choose **Next** and name your server.
 5. Choose **Test server**. FSM runs a copy of the save for a moment to check that it starts and its
    mods load.

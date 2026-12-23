@@ -148,6 +148,7 @@ The API calls templates `modpacks`.
 | GET | `/modpacks/:id/export` | the template as JSON (without the whitelist, admins, bans or the game password) |
 | GET/PUT | `/modpacks/:id/config` | the settings its servers inherit |
 | PUT | `/modpacks/:id/mods` | its mod list |
+| GET/PUT | `/modpacks/:id/mod-settings` | its mods' startup settings, with defaults and limits / set them in a draft: `{ values }` with every one that isn't at its default |
 | POST | `/modpacks/:id/mods/upload` | upload a mod `.zip` |
 | GET | `/modpacks/:id/mods/:name/file` | download one of its mods |
 | POST | `/modpacks/save-mods` | the mods a save lists (multipart `file`) |

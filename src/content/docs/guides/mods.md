@@ -45,6 +45,15 @@ it. When you choose **Publish**, they get the new version the next time they sta
 
 Space Age, Quality, Elevated Rails and Recycler are switches under **Built-in Mods**.
 
+## Change a mod's settings
+
+1. Open the template and choose **Edit in a draft**.
+2. On the **Mods** tab, choose **Mod Settings**.
+3. Change what you want, then choose **Save changes**.
+4. Go back to the template, then choose **Test mods** and **Publish**.
+
+See [Mod settings](/features/mods/#mod-settings) for what's there and what isn't.
+
 ## Mod updates
 
 Mod updates are tried out before they reach your servers:
