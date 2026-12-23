@@ -54,6 +54,28 @@ const PICTURES = {
     await dlg().getByRole('radio', { name: /^Whitelist/ }).click(); await p.waitForTimeout(400); await crop(n, dlg(), undefined, 0);
   },
 
+  // World map
+  world: async (n) => {
+    // Factorio reveals land only for people who play, so this needs a save someone has played: see ../AGENTS.md.
+    const fs = await import('node:fs');
+    const save = new URL('explored.zip', import.meta.url);
+    if (!fs.existsSync(save)) throw new Error('put a played save at screenshots/tools/explored.zip');
+    const up = await c.request.post(`${base}/api/servers/${id('Solo')}/restore-points/upload`, {
+      multipart: { file: { name: 'explored.zip', mimeType: 'application/zip', buffer: fs.readFileSync(save) }, switch: 'true', reason: 'An explored world' },
+    });
+    // Taken before: Solo plays it already.
+    if (!up.ok() && !/already exists/.test(await up.text())) throw new Error('upload: ' + (await up.text()).slice(0, 200));
+    await go('/servers'); await slim(1250);
+    await p.locator('.server-card', { hasText: 'Solo' }).last().getByRole('button', { name: 'World', exact: true }).click();
+    await p.locator('.world-map').waitFor({ timeout: 120e3 }); await btn('Refresh').waitFor({ timeout: 120e3 });
+    // The map is as tall as the screen allows; a shorter one fits the page better.
+    await p.addStyleTag({ content: '.world-map{height:700px!important}' }); await p.waitForTimeout(500);
+    await btn('Show everything revealed').click(); await p.waitForTimeout(2000);
+    await crop(n, btn('Back to Servers'), p.locator('.world-map'), 14);
+    // Switching to the save started Solo, which the other pictures show stopped.
+    await c.request.post(`${base}/api/servers/${id('Solo')}/stop`, { timeout: 60e3 });
+  },
+
   // Creating servers
   'new-server': async (n) => { await go('/servers/new'); await slim(1100); await crop(n, p.locator('.panel').first(), undefined, 6); },
   'test-passed': async (n) => {
