@@ -52,6 +52,7 @@ export default defineConfig({
           label: 'Features',
           items: [
             'features/server-dashboard',
+            'features/world',
             'features/creating-servers',
             'features/maps',
             'features/server-templates',
