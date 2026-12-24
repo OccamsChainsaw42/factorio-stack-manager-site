@@ -44,8 +44,9 @@ FSM starts a temporary server with the draft's mods, to find crashes and missing
 
 ![A draft that passed its test and is ready to publish](../../../assets/draft-tested.png)
 
-- A test is needed for a new template, and when the mods or Factorio version change.
-- Changes to only settings or map presets don't need one.
+- A test is needed for a new template, and when the mods, [their settings](/features/mods/#mod-settings) or the
+  Factorio version change.
+- Changes to only the **Config** tab or map presets don't need one.
 - You can read the test server's log while it runs. It stops by itself after 10 minutes.
 - If Factorio starts but its log has errors, you can still publish.
 
@@ -65,6 +66,6 @@ The **History** tab lists each published version, its note, updates FSM made, an
 
 **Export** saves a template as a file. **Import** adds it to another FSM.
 
-- The file has the list of mods, not the mods themselves. FSM downloads them again.
+- The file has the list of mods and their settings, not the mods themselves. FSM downloads them again.
 - It leaves out the whitelist, admins, bans and the game password.
 - [Custom mods](/features/mods/#custom-mods) have to be uploaded again.

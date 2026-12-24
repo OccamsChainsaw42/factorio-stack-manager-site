@@ -81,6 +81,10 @@ and Notification History. Example text must be something FSM can really say.
 copy of one at `tools/explored.zip`, which Git ignores: a save holds its players' names. It must be from the same
 Factorio version or an older one, without mods. The picture on the site is a test world from the local dev FSM.
 
+`mod-settings` and `mod-settings-button` need a template with downloaded mods, so a Factorio.com account too. They
+open one called Mod Settings Example, with AAI Loaders among its mods, and show it as Big Mod Pack. The pictures on
+the site are from the local dev FSM.
+
 The Mod Portal search needs no account. Pictures of modded planets do: they were drawn by the local dev FSM,
 with permission to use its Factorio.com account.
 
@@ -110,6 +114,8 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | `mod-queued` | Krastorio 2 queued with the mods it needs | features/mods, guides/mods |
 | `mod-updates-flag` | The notice about 3 mod updates | features/mods, guides/mods |
 | `custom-mods` | An uploaded mod, `house-rules_1.0.0.zip` from `tools/` | features/mods |
+| `mod-settings-button` | The top of a template's Mods tab, with the Mod Settings button | features/mods |
+| `mod-settings` | AAI Loaders' startup settings, one of them changed but not saved | features/mods |
 | `bookmarked-mods` | The Bookmarked Mods panel | features/mods |
 | `built-in-mods` | Switches for Space Age and the rest, on a new template | features/mods |
 | `factorio-version` | A new template's version setting | features/updates-and-restarts, guides/updates |

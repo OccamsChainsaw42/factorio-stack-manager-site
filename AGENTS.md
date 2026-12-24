@@ -38,7 +38,7 @@ The Features categories, and what belongs in each:
 | Creating servers | Quick start, Bring a save, Custom, testing first, unfinished drafts |
 | Maps and world generation | map previews, modded planets, sliders, World Gen Presets, map exchange strings |
 | Server Templates | built-in and your own, drafts, testing, publishing, history, import and export |
-| Mods | Mod Portal, custom mods, a template from a save, Bookmarked Mods, built-in mods, mod updates, automated updates |
+| Mods | Mod Portal, custom mods, mod settings, a template from a save, Bookmarked Mods, built-in mods, mod updates, automated updates |
 | Updates and restarts | Factorio versions, the mod check, auto-restart switches, the countdown, Factorio images |
 | Saves and timelines | autosaves, pinning, Save now, restore and undo, branches, import and export |
 | Console, logs and history | commands, container logs, who did what on a server |

@@ -39,6 +39,14 @@ const answer = (re, fn) => c.route(re, async (r) => {
   await r.fulfill({ response: res, json: fn(d) ?? d });
 });
 
+/** A template whose mods have downloaded, which needs a Factorio.com account: see ../AGENTS.md. Shown as Big Mod Pack. */
+const modded = async () => {
+  const m = (await raw('/modpacks')).modpacks.find((x) => x.name === 'Mod Settings Example')?.id;
+  if (!m) throw new Error('make a template called Mod Settings Example, with AAI Loaders among its mods');
+  await answer(new RegExp(`/api/modpacks/${m}$`), (d) => { d.pack.name = 'Big Mod Pack'; });
+  return m;
+};
+
 const PICTURES = {
   // Server Dashboard
   dashboard: async (n) => {
@@ -147,6 +155,18 @@ const PICTURES = {
       await go('/modpacks/' + d); await tab('Mods'); await tab(/^Custom Mods/); await slim(1100);
       await crop(n, p.locator('.panel', { hasText: 'Upload mods' }).last(), undefined, 6);
     } finally { await c.request.delete(`${base}/api/modpacks/${d}`); }
+  },
+  'mod-settings-button': async (n) => {
+    const m = await modded(); await go(`/modpacks/${m}?tab=mods`); await slim(1200);
+    // The whole list is long; the buttons and the first mods are enough.
+    const list = p.locator('.panel', { hasText: 'Current mods' }).last();
+    await crop(n, list, list.locator('.mod-item:visible').nth(1), 6);
+  },
+  'mod-settings': async (n) => {
+    const m = await modded(); await go(`/modpacks/${m}/mod-settings`); await slim(1250);
+    // Changed on the page only, never saved.
+    await p.getByLabel('Operation mode').selectOption({ label: 'expensive' });
+    await crop(n, btn(/^Back to/), p.getByRole('group', { name: 'AAI Loaders' }), 14);
   },
   'bookmarked-mods': async (n) => {
     const d = (await raw('/modpacks')).modpacks.find((m) => /^Bookmarked Mods/.test(m.name)).id;

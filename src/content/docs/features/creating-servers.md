@@ -19,7 +19,8 @@ Steps: [Your first server](/get-started/first-server/).
 
 Makes a server from a Factorio save, such as one from another host.
 
-- FSM reads the save's Factorio version and mods, and makes a new Server Template with those mods. See
+- FSM reads the save's Factorio version, mods and their startup settings, and makes a new Server Template with
+  them. See
   [Make a template from a save](/features/mods/#make-a-template-from-a-save).
 - The save becomes the server's world.
 

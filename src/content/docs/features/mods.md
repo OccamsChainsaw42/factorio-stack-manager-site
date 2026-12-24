@@ -31,10 +31,34 @@ Upload your own mod as a `.zip`, for mods that aren't on the Mod Portal.
 - If an uploaded mod has the same name as one on the Mod Portal, remove your upload to use the other.
 - Mods run code on your server, so only upload files you trust.
 
+## Mod settings
+
+Many mods have startup settings, which decide how the game loads with them, such as how much a recipe costs.
+**Mod Settings** on a template's **Mods** tab opens a page with all of them.
+
+![A template's Mods tab, with the Mod Settings button above its list of mods](../../../assets/mod-settings-button.png)
+
+Each mod has its own section, and the list beside them goes to it. FSM shows the names, choices and defaults that
+the mods give, before any server has started.
+
+![The Mod Settings page: AAI Loaders' operation mode is changed to expensive, with a button to revert it](../../../assets/mod-settings.png)
+
+- Every server on the template uses the same settings, from its next start after you publish.
+- You change them in a [draft](/features/server-templates/#drafts), and test the mods again before you publish.
+- FSM tells you when a mod wouldn't accept a value, and saves only when all of them are right.
+- Before a server first starts with changed settings, FSM keeps a copy of its world on the **Saves** tab. Changing
+  a setting can remove things from a world.
+- Settings of a mod you take out are kept under **Not Used**, in case you add it again.
+- If the mods can't load, the page says why. When a mod needs others that are missing, **Add missing mods** adds and
+  downloads them.
+- If a template already has its own `mod-settings.dat`, the page shows the values in it.
+
+Only startup settings are here. Change a mod's other settings in the game.
+
 ## Make a template from a save
 
 Already have a modded world? Choose **New server → Bring a save** and upload it. FSM reads the list of mods
-from the save, makes a new template with them, and downloads the ones it can find.
+and their startup settings from the save, makes a new template with them, and downloads the mods it can find.
 
 ![What FSM found in the save: its Factorio version and 9 mods](../../../assets/bring-a-save-world.png)
 
