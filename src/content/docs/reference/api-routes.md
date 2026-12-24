@@ -83,8 +83,8 @@ A new server starts as a draft, with its ports already reserved. Drafts don't ex
 | GET | `/servers/:id/logs/stream` | SSE: the container log, recent lines then new ones |
 | GET/PUT/PATCH | `/servers/:id/settings` | game settings with what they inherit / replace its own / change some fields |
 | POST | `/servers/:id/settings/reset` | go back to inheriting a setting |
-| GET/PUT | `/servers/:id/whitelist` · `/servers/:id/adminlist` | its whitelist and admin list |
-| GET/PUT | `/servers/:id/banlist` | its own bans, and the ones it inherits |
+| GET/PUT | `/servers/:id/whitelist` · `/servers/:id/adminlist` | its own names, whether it inherits others (`inherit`), and the ones it gets (`inherited`) or leaves out (`ignored`). To change it, send the names, `inherit` or both |
+| GET/PUT | `/servers/:id/banlist` | the same for its bans |
 | GET | `/servers/:id/players` | everyone who has joined its world, with who is online, and its admins, whitelist and bans |
 | POST | `/servers/:id/players/kick` · `/ban` · `/unban` | `{ name, reason }`: kick or ban someone / `{ name }`: lift a ban |
 | GET | `/servers/:id/world` | the World page's map: each planet, its edges, spawn and pictures. Draws a newer one if the server has saved since |

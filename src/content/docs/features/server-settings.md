@@ -41,7 +41,16 @@ A list on a template or server adds to the lists above it. You can also change a
 
 ![The ban list in Global Config: two players, each with a reason](../../../assets/ban-list.png)
 
-More about bans:
+### Leave out the lists above
+
+On a server's **Config** tab, each of the three lists has an **Inherit** switch. It's on unless you turn it off.
+
+- **On:** the names from Global Config and the server's template count too.
+- **Off:** only the names listed on that server count. The page shows which names it leaves out.
+- If you turn it off for the whitelist and list nobody on the server, anyone can join.
+- Turning it off for bans lifts the ones from Global Config and the template on that server, and keeps its own.
+
+### More about bans
 
 - A template's bans apply when you publish it.
 - Lifting a ban in Global Config or a template keeps any ban made on the server itself.
