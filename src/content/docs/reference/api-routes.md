@@ -87,6 +87,9 @@ A new server starts as a draft, with its ports already reserved. Drafts don't ex
 | GET/PUT | `/servers/:id/banlist` | its own bans, and the ones it inherits |
 | GET | `/servers/:id/players` | everyone who has joined its world, with who is online, and its admins, whitelist and bans |
 | POST | `/servers/:id/players/kick` · `/ban` · `/unban` | `{ name, reason }`: kick or ban someone / `{ name }`: lift a ban |
+| GET | `/servers/:id/world` | the World page's map: each planet, its edges, spawn and pictures. Draws a newer one if the server has saved since |
+| POST | `/servers/:id/world/refresh` | draw the map of the world as it is now |
+| GET | `/servers/:id/world/tiles/:name` | one picture of the map |
 | GET/PUT | `/servers/:id/mapgen` | its map settings for a new world |
 | POST | `/servers/:id/mapgen/{import,export,baseline}` | map exchange string to settings / settings to a string / sliders the mods define |
 | GET | `/servers/:id/mods` | its mods (they come from its template) |

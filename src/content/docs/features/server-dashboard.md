@@ -25,7 +25,7 @@ can make a new server on that template, open the template, or restart all its se
 
 ## Server cards
 
-![A server's card, with its address, port, timeline and players](../../../assets/server-card.png)
+![A server's card, with its address, port, timeline and players, and the globe that opens its map](../../../assets/server-card.png)
 
 Each card shows:
 
@@ -37,6 +37,8 @@ Each card shows:
 - The timeline it's playing, from the [Saves tab](/features/saves/).
 - Who can join: whether it's public, needs a password or has a whitelist. An open door icon means it isn't
   whitelisted: anyone with the address, and the password if there is one, can join.
+
+The globe opens the [World map](/features/world/): what players have revealed of each planet.
 
 ## Players tab
 
@@ -80,5 +82,5 @@ The top bar shows whether Docker is working, your public IP, and how many server
 crash looping. It also says when a new FSM version is out, and so does a notice on the dashboard until you
 choose **Got it**.
 
-If FSM is running a short-lived container for a test or a map preview, a flag shows it, and you can stop it
+If FSM is running a short-lived container for a test, a map preview or a world map, a flag shows it, and you can stop it
 there.

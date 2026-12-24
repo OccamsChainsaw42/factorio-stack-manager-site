@@ -77,6 +77,10 @@ example data on top: players, hours played, up time, sizes, times of saves, addr
 Mod Pack's mods and updates. In `pictures.mjs`, `answer` does the same for DNS, API keys, the bookmark check
 and Notification History. Example text must be something FSM can really say.
 
+`world` needs a save someone has really played, because Factorio only reveals land for people who play. Put a
+copy of one at `tools/explored.zip`, which Git ignores: a save holds its players' names. It must be from the same
+Factorio version or an older one, without mods. The picture on the site is a test world from the local dev FSM.
+
 The Mod Portal search needs no account. Pictures of modded planets do: they were drawn by the local dev FSM,
 with permission to use its Factorio.com account.
 
@@ -94,6 +98,7 @@ you write yourself; `crop` and `rows` already do. Look at each picture anyway be
 | `players` | Friday Friends' Players tab. The players are example data in `stage.mjs` | features/server-dashboard |
 | `add-player` | The Add Player dialog | features/server-dashboard |
 | `server-card` | Friday Friends' card | features/server-dashboard, get-started/connect |
+| `world` | Solo's World page, playing a copy of `tools/explored.zip` | features/world |
 | `new-server` | The three ways to start | features/creating-servers, get-started/first-server |
 | `test-passed` | A Quick start server that passed its test | features/creating-servers, get-started/first-server |
 | `bring-a-save-world` | What FSM read from an uploaded save. The count of 9 mods is example data | features/mods, guides/existing-world |

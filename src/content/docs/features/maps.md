@@ -4,7 +4,8 @@ description: Preview maps, change what they're made of, and reuse map settings.
 ---
 
 These settings decide what a new world looks like. They only apply when a world is made, so you set them
-while making a server or on a template.
+while making a server or on a template. To look at a world that's already being played, see
+[World map](/features/world/).
 
 ## Map previews
 

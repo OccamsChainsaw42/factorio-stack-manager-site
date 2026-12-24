@@ -44,7 +44,7 @@ export async function stage(o={}){
    if(d.world){d.world.modifiedAt=ago(h(max)+.03);d.world.ticks=tick(max);d.world.sizeBytes=24.6e6}d.diskBytes=1.31e9;d.trees.forEach(t=>{t.createdAt=ago(30)})});
  const lib=(n)=>`out/${n}.png`;const taken=[];
  const calm=()=>p.addStyleTag({content:'.toast,.toasts{display:none!important}*{caret-color:transparent!important}'}).catch(()=>{});
- const go=async(u,keep)=>{await p.goto(base+u);await p.waitForTimeout(2200);if(!keep)for(const g of await p.getByRole('button',{name:'Got it'}).all())await g.click().catch(()=>{});await calm();await p.waitForTimeout(400)};
+ const go=async(u,keep)=>{await p.goto(base+u);await p.waitForTimeout(2200);if(!keep)for(let i=0;i<9&&await btn('Got it').count();i++)await btn('Got it').click().catch(()=>{});await calm();await p.waitForTimeout(400)};
  const clean=()=>p.evaluate(name=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const v=n.nodeValue.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,m=>['192.168.1.50','127.0.0.1'].includes(m)?m:'203.0.113.10').replace(new RegExp(name,'gi'),'player');if(v!==n.nodeValue)n.nodeValue=v}},process.env.HIDE_NAME);
  const full=async n=>{await p.mouse.move(0,0);await clean();await safe(p);await p.screenshot({path:lib('full-'+n)});taken.push('full-'+n)};
  // One picture from the top of `a` to the bottom of `b`; the screen grows if it runs off the bottom.

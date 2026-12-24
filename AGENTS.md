@@ -34,6 +34,7 @@ The Features categories, and what belongs in each:
 | Page | Sections |
 | --- | --- |
 | Server Dashboard | many servers, grouping by template, status and players, the Players tab, start, stop and restart |
+| World map | the World page: planets, moving around, updating, achievements, limits |
 | Creating servers | Quick start, Bring a save, Custom, testing first, unfinished drafts |
 | Maps and world generation | map previews, modded planets, sliders, World Gen Presets, map exchange strings |
 | Server Templates | built-in and your own, drafts, testing, publishing, history, import and export |
