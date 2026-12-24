@@ -46,4 +46,3 @@ that turns off achievements.
 - The machine needs enough free memory to open a copy of the world.
 - FSM draws one map at a time, whichever server it's for, and stops trying after 5 minutes.
 - If a map can't be drawn, the page says why and keeps the last one.
-- It hasn't been tested with modded planets, big overhaul mods, very large worlds or slow machines.
