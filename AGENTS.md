@@ -1,7 +1,7 @@
 # Agent notes
 
 Guidance for AI coding agents working on the Factorio Stack Manager (FSM) website. The app is a
-separate repo: [factorio-stack-manager](https://github.com/BrennanWoodbury/factorio-stack-manager).
+separate repo: [factorio-stack-manager](https://github.com/FactorioStack/factorio-stack-manager).
 
 ## Writing
 

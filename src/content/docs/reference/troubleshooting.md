@@ -33,9 +33,9 @@ that way. This is called NAT loopback, or hairpinning. Try these, best first:
    one entry fixes them all. Don't change it in Cloudflare.
 
 3. **Edit the hosts file.** Do this on each computer that needs it. FSM has a script for
-   [Linux and macOS](https://github.com/BrennanWoodbury/factorio-stack-manager/blob/main/scripts/add-host-entry.sh)
+   [Linux and macOS](https://github.com/FactorioStack/factorio-stack-manager/blob/main/scripts/add-host-entry.sh)
    and one for
-   [Windows](https://github.com/BrennanWoodbury/factorio-stack-manager/blob/main/scripts/add-host-entry.ps1).
+   [Windows](https://github.com/FactorioStack/factorio-stack-manager/blob/main/scripts/add-host-entry.ps1).
    Download it, read it, then run it with the host record and the LAN IP:
 
    ```bash
@@ -76,5 +76,5 @@ If it says the database needs a newer build, see
 
 ## Still stuck?
 
-[Open an issue on GitHub](https://github.com/BrennanWoodbury/factorio-stack-manager/issues/new/choose).
+[Open an issue on GitHub](https://github.com/FactorioStack/factorio-stack-manager/issues/new/choose).
 Include your FSM version and what the log says, without passwords or tokens.

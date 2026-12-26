@@ -15,7 +15,7 @@ export default defineConfig({
       logo: { src: './src/logo.svg', alt: '' },
       favicon: '/favicon.svg',
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/BrennanWoodbury/factorio-stack-manager' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/FactorioStack/factorio-stack-manager' },
       ],
       head: [
         // The picture under a link posted on Discord and elsewhere, and the color of the bar beside it.

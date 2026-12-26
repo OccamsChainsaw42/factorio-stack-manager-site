@@ -31,7 +31,7 @@ replace each other's servers. To bring a world over, download its save or use **
    replace the first FSM.
 
    ```bash
-   git clone https://github.com/BrennanWoodbury/factorio-stack-manager.git factorio-stack-manager-2
+   git clone https://github.com/FactorioStack/factorio-stack-manager.git factorio-stack-manager-2
    cd factorio-stack-manager-2
    cp .env.example .env
    ```

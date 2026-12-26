@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPO = 'BrennanWoodbury/factorio-stack-manager';
+const REPO = 'FactorioStack/factorio-stack-manager';
 const DOCS = fileURLToPath(new URL('../src/content/docs/', import.meta.url));
 
 // Names that belong to Factorio, Cloudflare, Unraid, Portainer or a router, not to FSM.

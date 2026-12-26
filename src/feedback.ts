@@ -1,5 +1,5 @@
 /** Where FSM's feedback goes: the forms in its repo's .github/ISSUE_TEMPLATE. */
-export const newIssue = 'https://github.com/BrennanWoodbury/factorio-stack-manager/issues/new';
+export const newIssue = 'https://github.com/FactorioStack/factorio-stack-manager/issues/new';
 
 /** The same choices, words and icons as the app's Feedback popup (its FeedbackButton.tsx). */
 export const forms = [

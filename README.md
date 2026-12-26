@@ -1,11 +1,11 @@
 # Factorio Stack Manager site
 
-The website for [Factorio Stack Manager](https://github.com/BrennanWoodbury/factorio-stack-manager) (FSM),
+The website for [Factorio Stack Manager](https://github.com/FactorioStack/factorio-stack-manager) (FSM),
 at <https://factorio-stack-manager.com>. It's the main home for FSM's user docs: features, install steps,
 guides and reference. Built with [Starlight](https://starlight.astro.build).
 
 Found a mistake, or something missing?
-[Open an issue](https://github.com/BrennanWoodbury/factorio-stack-manager/issues/new/choose) in FSM's repo.
+[Open an issue](https://github.com/FactorioStack/factorio-stack-manager/issues/new/choose) in FSM's repo.
 
 ## What's where
 

@@ -37,7 +37,7 @@ It goes to a server run by FSM's maintainer, using the open source
 [Aptabase](https://github.com/aptabase/aptabase). Like any website, that server sees the address the
 message comes from. It keeps only a scrambled form of it, which changes every day.
 
-You can read the [code that sends it](https://github.com/BrennanWoodbury/factorio-stack-manager/blob/main/backend/src/jobs/telemetry.ts)
+You can read the [code that sends it](https://github.com/FactorioStack/factorio-stack-manager/blob/main/backend/src/jobs/telemetry.ts)
 and [how the server is set up](https://github.com/BrennanWoodbury/telemetry-collector-aptabase).
 
 ## Other services FSM contacts
