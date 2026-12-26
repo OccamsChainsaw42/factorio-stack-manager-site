@@ -67,7 +67,7 @@ FSM works these out by itself, or Compose sets them. Change one only if you know
 | `RCON_MODE` | `network` | How FSM reaches a server's console. `loopback` is for running FSM from source | compose file |
 | `DOCKER_SOCKET` | `/var/run/docker.sock` | The Docker socket inside FSM's container | compose file |
 | `SKIP_DB_BACKUP` | `false` | `true` upgrades the database without [copying it first](/reference/upgrading/#fsm-copies-its-database-first), so you may not be able to go back | compose file |
-| `UPDATE_CHECK_REPO` | `BrennanWoodbury/factorio-stack-manager` | The GitHub repository checked for new versions | compose file |
+| `UPDATE_CHECK_REPO` | `FactorioStack/factorio-stack-manager` | The GitHub repository checked for new versions | compose file |
 | `APTABASE_HOST` and `APTABASE_APP_KEY` | FSM's own | Where usage statistics go | compose file |
 
 Cloudflare DNS isn't set here. It's under **FSM Settings → DNS / Cloudflare**.

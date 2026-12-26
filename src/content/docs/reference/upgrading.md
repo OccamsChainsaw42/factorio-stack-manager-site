@@ -13,7 +13,7 @@ Coming from 2.3.4 or older? Read [Upgrading to 2.4](/reference/upgrading-to-2-4/
 Your Factorio servers keep running while FSM restarts, unless you set `STOP_SERVERS_ON_SHUTDOWN` to
 `true`.
 
-Read the [release notes](https://github.com/BrennanWoodbury/factorio-stack-manager/releases) before a
+Read the [release notes](https://github.com/FactorioStack/factorio-stack-manager/releases) before a
 new major version, such as 3.0. It may need you to do something.
 
 ### FSM copies its database first
@@ -28,7 +28,7 @@ your worlds.
 ## Roll back
 
 1. Choose the version you want from the
-   [releases](https://github.com/BrennanWoodbury/factorio-stack-manager/releases).
+   [releases](https://github.com/FactorioStack/factorio-stack-manager/releases).
 2. [Change your tag](/reference/image-tags/#change-your-tag) to that version, such as `2.4.0`.
 
 Most of the time, that's all. An older version can usually read a newer database.

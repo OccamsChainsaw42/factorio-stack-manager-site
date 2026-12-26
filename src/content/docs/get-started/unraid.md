@@ -29,5 +29,5 @@ them from FSM. They keep running while FSM updates, and if you remove FSM.
 
 ## Get help
 
-Use the [Unraid support form](https://github.com/BrennanWoodbury/factorio-stack-manager/issues/new?template=unraid-support.yml)
+Use the [Unraid support form](https://github.com/FactorioStack/factorio-stack-manager/issues/new?template=unraid-support.yml)
 on GitHub.

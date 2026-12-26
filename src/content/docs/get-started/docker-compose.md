@@ -30,7 +30,7 @@ git --version
 1. Get the files:
 
    ```bash
-   git clone https://github.com/BrennanWoodbury/factorio-stack-manager.git
+   git clone https://github.com/FactorioStack/factorio-stack-manager.git
    cd factorio-stack-manager
    cp .env.example .env
    ```
